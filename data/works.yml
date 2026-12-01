@@ -2,8 +2,8 @@
 # 欄位說明見 README.md。改完執行 node tools/build.mjs 產生 index.html（push 後也會自動產生）。
 
 - title: Pale Drift
-  spotify: https://open.spotify.com/embed/album/1JV0NJRwjWbmcapW4GS4EB?utm_source=generator
-  link: https://open.spotify.com/album/1JV0NJRwjWbmcapW4GS4EB
+  spotify: https://open.spotify.com/embed/track/1JV0NJRwjWbmcapW4GS4EB?utm_source=generator
+  link: https://open.spotify.com/track/1JV0NJRwjWbmcapW4GS4EB
   authors: [awamizm]
   roles: [Vocal Recording]
   note: 於強力錄音室，使用U87、Urei 1272與Avid Pro Tools HD I/O 16x16 Analog Interface錄製
