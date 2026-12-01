@@ -137,10 +137,28 @@
 	});
 	if (clearBtn) clearBtn.addEventListener('click', clearSearch);
 
-	moreBtn.addEventListener('click', function () {
+	function loadMore() {
 		state.limit += PAGE_SIZE;
 		apply();
-	});
+	}
+	moreBtn.addEventListener('click', loadMore);
+
+	// 捲到按鈕附近時自動載入下一批（按鈕保留，不支援的瀏覽器仍可手動按）
+	if (window.IntersectionObserver) {
+		var nearBottom = false;
+		var autoTimer = null;
+		var autoLoad = function () {
+			clearTimeout(autoTimer);
+			if (!nearBottom || moreBtn.hidden) return;
+			loadMore();
+			// 等 Isotope 排版動畫結束，如果按鈕還在視窗附近（卡片不夠高）就再載一批
+			autoTimer = setTimeout(autoLoad, 600);
+		};
+		new IntersectionObserver(function (entries) {
+			nearBottom = entries[entries.length - 1].isIntersecting;
+			if (nearBottom) autoLoad();
+		}, { rootMargin: '0px 0px 600px 0px' }).observe(moreBtn);
+	}
 
 	// 等 Canvas 建好 Isotope 再接手；等不到（例如外掛載入失敗）就直接用 display 切換
 	var tries = 0;
