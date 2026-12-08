@@ -465,7 +465,7 @@
   roles: [Composition, BGM]
   media_html: |
     <a data-fancybox href="one-page/images/videos/HikariLoading.mp4">
-    <img data-src="one-page/images/videos/HikariLoading.gif" width="640" loading="lazy">
+    <img data-src="one-page/images/videos/HikariLoading.gif" width="640" alt="Hikari Loading animation" loading="lazy">
     </a>
 
 - title: 【ORIGINAL】FIRST CHOICE

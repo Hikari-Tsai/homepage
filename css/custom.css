@@ -5,3 +5,5 @@
 	Overwriting Default Theme Styles for Better Handling Updates
 -----------------------------------------------------------------*/
 
+/* Canvas 預設引用 images/icons/iconalt.svg，但專案裡沒有這個檔案（會出現 404）；拿掉不影響目前外觀 */
+.fbox-border.fbox-effect .fbox-icon i::after { background-image: none; }
