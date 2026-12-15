@@ -20,6 +20,19 @@ const ROLE_FILTER = {
 	'Mastering': 'mastering', 'Recording': 'recording', 'Live Recording': 'recording',
 	'Producter': 'producter', 'Piano': 'piano',
 };
+// 卡片圖片角落的工作項目標籤用的縮寫（沒列在這裡的就顯示完整名稱）
+const ROLE_SHORT = {
+	'Vocal Recording': 'Vocal Rec', 'Vocal Recording(Remote)': 'Remote Rec', 'Vocal Mixing': 'Vocal Mix',
+	'Vocal Remixing': 'Vocal Remix', 'Full Mixing': 'Full Mix', 'Rough Mixing': 'Rough Mix',
+	'Arrangement': 'Arrange', 'Re-Arrangement': 'Re-Arrange', 'Composition': 'Compose',
+	'SynthV Tune': 'SynthV', 'MIDI Mockup': 'Mockup', 'Mastering': 'Master', 'Recording': 'Rec',
+	'Live Recording': 'Live Rec', 'Producter': 'Producer',
+};
+// 標題開頭的【類型】會移到圖片右上角的標籤（沒列在這裡的照原文顯示）
+const TYPE_LABEL = {
+	'COVER': 'COVER', 'ORIGINAL': 'ORIGINAL', 'BGM': 'BGM', '收播BGM': 'BGM', '開場BGM': 'BGM',
+	'改編曲': 'REARRANGE', 'SynthV歌声合成': 'SynthV',
+};
 const KNOWN_KEYS = new Set(['title', 'youtube', 'spotify', 'spotify_height', 'disco', 'image', 'image_link',
 	'link', 'popup', 'authors', 'roles', 'filters', 'note', 'media_html', 'hidden', 'date']);
 
@@ -152,6 +165,19 @@ function mediaHtml(w) {
 	return w.media_html.trimEnd().split('\n');
 }
 
+function splitTitle(t) {
+	const m = /^【([^】]+)】\s*(.+)$/.exec(t ?? '');
+	return m ? { type: TYPE_LABEL[m[1]] ?? m[1], name: m[2] } : { type: null, name: t };
+}
+// 類型標籤的配色：COVER、ORIGINAL 各一色，其他類型共用一色
+function typeClass(type) {
+	return type === 'COVER' ? 'type-cover' : type === 'ORIGINAL' ? 'type-original' : 'type-other';
+}
+function roleChips(w, type) {
+	// 類型和工作項目同名時（例如 BGM）只留類型標籤
+	return (w.roles ?? []).filter(r => (ROLE_SHORT[r] ?? r) !== type).map(r => `<span class="work-chip" title="${attr(r)}">${esc(ROLE_SHORT[r] ?? r)}</span>`).join('');
+}
+
 function card(w) {
 	const filters = w.filters ?? [...new Set((w.roles ?? []).map(r => ROLE_FILTER[r]).filter(Boolean))];
 	const link = w.link ?? (w.youtube ? `https://www.youtube.com/watch?v=${w.youtube}` : '#');
@@ -160,24 +186,29 @@ function card(w) {
 	const L = [];
 	L.push(`<div class="entry col-md-4 col-sm-6 col-12${filters.length ? ' ' + filters.join(' ') : ''}">`);
 	L.push(`\t<div class="grid-inner">`);
+	const { type, name } = splitTitle(w.title);
+	// YouTube 縮圖和圖片：標籤疊在圖片角落；播放器（Spotify、DISCO 等）會被擋住，改放在下方
+	const overlay = Boolean(w.youtube || w.image);
+	const chips = roleChips(w, type);
 	L.push(`\t\t<div class="entry-image">`);
 	for (const l of mediaHtml(w)) L.push(`\t\t\t${l}`);
+	if (overlay && type) L.push(`\t\t\t<span class="work-type ${typeClass(type)}">${esc(type)}</span>`);
+	if (overlay && chips) L.push(`\t\t\t<div class="work-tags">${chips}</div>`);
 	L.push(`\t\t</div>`);
+	if (!overlay && (type || chips))
+		L.push(`\t\t<div class="work-tags work-tags-inline">${type ? `<span class="work-type ${typeClass(type)}">${esc(type)}</span>` : ''}${chips}</div>`);
 	if (w.title) {
 		L.push(`\t\t<div class="entry-title">`);
-		L.push(`\t\t\t<h2><a ${popup ? 'data-fancybox ' : ''}href="${attr(link)}">${w.title}</a></h2>`);
+		L.push(`\t\t\t<h2><a ${popup ? 'data-fancybox ' : ''}href="${attr(link)}">${name}</a></h2>`);
 		L.push(`\t\t</div>`);
 	}
-	L.push(`\t\t<div class="entry-meta">`);
-	L.push(`\t\t\t<ul>`);
-	if (w.authors?.length) L.push(`\t\t\t\t<li><i class="uil bi-person-circle"></i>${authorHtml(w.authors)}</li>`);
-	if (w.roles?.length) L.push(`\t\t\t\t<li><i class="bi-music-note-beamed"></i>${esc(w.roles.join(', '))}</li>`);
-	if (d) L.push(`\t\t\t\t<li class="yt-date w-100"><i class="bi-calendar3"></i><time datetime="${attr(d.iso)}">${esc(d.text)}</time></li>`);
-	L.push(`\t\t\t</ul>`);
-	L.push(`\t\t</div>`);
-	if (w.title) {
+	const meta = [];
+	if (w.authors?.length) meta.push(`<span class="work-authors">${authorHtml(w.authors)}</span>`);
+	if (d) meta.push(`<time class="yt-date" datetime="${attr(d.iso)}">${esc(d.text)}</time>`);
+	if (meta.length) L.push(`\t\t<p class="work-meta">${meta.join('<span class="work-sep">·</span>')}</p>`);
+	if (w.title && w.note) {
 		L.push(`\t\t<div class="entry-content">`);
-		L.push(`\t\t\t<p>${w.note ?? ''}</p>`);
+		L.push(`\t\t\t<p class="work-note">${w.note}</p>`);
 		L.push(`\t\t</div>`);
 	}
 	L.push(`\t</div>`);

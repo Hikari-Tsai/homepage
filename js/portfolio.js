@@ -12,16 +12,30 @@
 	var items = Array.prototype.slice.call(grid.querySelectorAll(':scope > .entry'));
 	var state = { category: '*', categoryLabel: '', query: '', limit: PAGE_SIZE, rest: 0 };
 
-	// 搜尋範圍：標題、作者、工作項目、日期、描述
+	// 搜尋範圍：標題、類型、作者、工作項目（縮寫和完整名稱）、日期、描述
 	function normalize(s) {
 		return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 	}
 	items.forEach(function (el) {
-		var parts = ['.entry-title', '.entry-meta', '.entry-content'].map(function (sel) {
+		var parts = ['.entry-title', '.work-type', '.work-tags', '.work-meta', '.entry-content'].map(function (sel) {
 			var n = el.querySelector(sel);
 			return n ? n.textContent : '';
 		});
+		el.querySelectorAll('.work-chip[title]').forEach(function (c) { parts.push(c.title); });
 		el._searchText = normalize(parts.join(' '));
+	});
+
+	// 描述預設只顯示兩行，被截掉的可以點一下展開／收合
+	function markClamped(el) {
+		el.querySelectorAll('.work-note:not(.expanded)').forEach(function (n) {
+			n.classList.toggle('is-clamped', n.scrollHeight > n.clientHeight + 1);
+		});
+	}
+	grid.addEventListener('click', function (e) {
+		var n = e.target.closest('.work-note');
+		if (!n || e.target.closest('a')) return;
+		if (!n.classList.contains('is-clamped') && !n.classList.contains('expanded')) return;
+		n.classList.toggle('expanded');
 	});
 
 	function matches(el) {
@@ -38,7 +52,10 @@
 	var relayoutTimer = null;
 	var resizeObserver = window.ResizeObserver ? new ResizeObserver(function () {
 		clearTimeout(relayoutTimer);
-		relayoutTimer = setTimeout(function () { if (iso) iso.layout(); }, 100);
+		relayoutTimer = setTimeout(function () {
+			items.forEach(function (el) { if (el._activated) markClamped(el); });
+			if (iso) iso.layout();
+		}, 100);
 	}) : null;
 	function activate(el) {
 		if (el._activated) return;
@@ -49,6 +66,7 @@
 		el.querySelectorAll('video').forEach(function (v) { if (lazy.length) v.load(); });
 		// 圖片、推文載入後卡片高度會變，自動重新排版
 		if (resizeObserver) resizeObserver.observe(el);
+		requestAnimationFrame(function () { markClamped(el); });
 		// 推文：第一次有推文卡片顯示時才載入 Twitter 的程式
 		if (el.querySelector('blockquote.twitter-tweet')) {
 			if (window.twttr && twttr.widgets) {

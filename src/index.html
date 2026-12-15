@@ -234,6 +234,105 @@
 			margin: 0 0 0 6px;
 		}
 
+		/* 作品卡片（精簡版）：工作項目標籤疊在縮圖左下角，類型在右上角 */
+		#posts .entry-image {
+			position: relative;
+			margin-bottom: 12px;
+		}
+		#posts .entry-image .aspect-ratio-box img {
+			transition: transform .35s ease;
+		}
+		#posts .entry-image a:hover .aspect-ratio-box img {
+			transform: scale(1.04);
+		}
+		.work-type,
+		.work-chip {
+			display: inline-block;
+			padding: 2px 8px;
+			border-radius: 999px;
+			font-size: 11px;
+			line-height: 1.5;
+			letter-spacing: .3px;
+			white-space: nowrap;
+		}
+		.work-tags .work-chip {
+			background: rgba(0, 0, 0, .62);
+			color: #fff;
+		}
+		/* 類型標籤：方角＋顏色，和圓角的工作項目標籤區分 */
+		.work-type {
+			border-radius: 4px;
+			font-weight: 700;
+			color: #fff;
+		}
+		.entry-image > .work-type {
+			position: absolute;
+			top: 8px;
+			right: 8px;
+			pointer-events: none;
+		}
+		.work-type.type-cover { background: #3b5bdb; }
+		.work-type.type-original { background: #d6336c; }
+		.work-type.type-other { background: #7048e8; }
+		.work-tags {
+			position: absolute;
+			left: 8px;
+			right: 8px;
+			bottom: 8px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px;
+			pointer-events: none;
+		}
+		.work-tags.work-tags-inline {
+			position: static;
+			margin: -4px 0 8px;
+		}
+		.work-tags-inline .work-chip {
+			background: var(--bs-gray-200);
+			color: #333;
+		}
+		#posts .entry-title h2 {
+			font-size: 1rem;
+			line-height: 1.4;
+			margin-bottom: 2px;
+		}
+		.work-meta {
+			margin: 0 0 6px;
+			font-size: 13px;
+			color: #777;
+		}
+		.work-meta a {
+			color: inherit;
+		}
+		.work-meta a:hover {
+			color: #222;
+			text-decoration: underline;
+		}
+		.work-sep {
+			margin: 0 6px;
+			opacity: .6;
+		}
+		#posts .entry-content {
+			margin-top: 0;
+		}
+		.work-note {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+			overflow: hidden;
+			margin: 0;
+			font-size: 13px;
+			line-height: 1.55;
+			color: #555;
+		}
+		.work-note.is-clamped {
+			cursor: pointer;
+		}
+		.work-note.expanded {
+			display: block;
+		}
+
 	</style>
 	<!-- Document Title
 	============================================= -->
