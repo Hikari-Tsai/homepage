@@ -795,6 +795,7 @@
     </a>
 
 - title: 99%的愛
+  type: original
   spotify: https://open.spotify.com/embed/album/3FxZjYkyTgBgjraFAEdBv4?utm_source=generator
   link: "#"
   authors: [蘇育霆]
@@ -802,12 +803,14 @@
   note: "Recording and mixing for four tracks: 夢, 距離, 布偶留聲機 and 魂體轉換"
 
 - title: 萬仞孤城(專輯)
+  type: original
   spotify: https://open.spotify.com/embed/album/6uD0tS3BK6ITmkp165f9FS?utm_source=generator
   link: https://open.spotify.com/track/6uD0tS3BK6ITmkp165f9FS
   authors: [文藝復興]
   roles: [Vocal Recording, Full Mixing, Arrangement, Mastering]
 
 - title: 海と光
+  type: original
   spotify: https://open.spotify.com/embed/track/0YHuL5fBOWZeFkxFuVNaOR?utm_source=generator
   spotify_height: 152
   link: https://open.spotify.com/track/0YHuL5fBOWZeFkxFuVNaOR
@@ -816,6 +819,7 @@
   note: Hybrid analog/digital mix on the SSL 4000G console at 強力錄音室
 
 - title: 其他更多早期的混音與原創作品
+  type: original
   spotify: https://open.spotify.com/embed/playlist/4Y9TQL2WBUM7SmcV4BxeOT?utm_source=generator
   link: "#"
   authors: [群星]
