@@ -202,9 +202,9 @@ function card(w) {
 		L.push(`\t\t</div>`);
 	}
 	const meta = [];
-	if (w.authors?.length) meta.push(`<span class="work-authors">${authorHtml(w.authors)}</span>`);
-	if (d) meta.push(`<time class="yt-date" datetime="${attr(d.iso)}">${esc(d.text)}</time>`);
-	if (meta.length) L.push(`\t\t<p class="work-meta">${meta.join('<span class="work-sep">·</span>')}</p>`);
+	if (w.authors?.length) meta.push(`<span class="work-authors"><i class="bi-person-circle"></i>${authorHtml(w.authors)}</span>`);
+	if (d) meta.push(`<span class="yt-date"><i class="bi-calendar3"></i><time datetime="${attr(d.iso)}">${esc(d.text)}</time></span>`);
+	if (meta.length) L.push(`\t\t<p class="work-meta">${meta.join('')}</p>`);
 	if (w.title && w.note) {
 		L.push(`\t\t<div class="entry-content">`);
 		L.push(`\t\t\t<p class="work-note">${w.note}</p>`);
