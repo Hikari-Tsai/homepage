@@ -31,12 +31,29 @@ https://themeforest.net/item/canvas-the-multipurpose-html5-template/9228123
 每段以 `- ` 開頭，後面每一行縮排兩個空白，段落之間空一行：
 
 ```yaml
-- title: 【COVER】歌名 / 原唱
+- title: 歌名 / 原唱
+  type: cover
   youtube: dQw4w9WgXcQ
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio，Austrian Audio OC818 + SSL BIG SIX
 ```
+
+### `type`：卡片右上角的類型標籤
+
+| `type` 寫法 | 卡片上顯示 | 顏色 |
+|---|---|---|
+| `cover` | COVER | 藍 |
+| `original` | ORIGINAL | 桃紅 |
+| `bgm` | BGM | 紫 |
+| `rearrange` | REARRANGE | 紫 |
+| `synthv` | SynthV | 紫 |
+
+- 不寫 `type` 就不顯示類型標籤（專輯、單曲、展覽這類作品通常不寫）。
+- 只認得上表的寫法，**要全小寫**；寫錯（例如 `covre`、`Cover`）產生頁面時會報錯並指出是哪一筆。
+- 標題不要再寫【COVER】這類前綴，寫了也會報錯。
+- 想新增類型：在 `tools/build.mjs` 的 `TYPE_LABEL` 加一行（例如 `mv: 'MV',`），顏色預設是紫色；
+  想要專屬顏色，在 `typeClass()` 和 `src/index.html` 的 `.work-type.type-…` 樣式各加一筆。
 
 ### 依作品類型複製範本
 
@@ -45,7 +62,8 @@ https://themeforest.net/item/canvas-the-multipurpose-html5-template/9228123
 縮圖、彈出播放、標題連結、發布日期都會自動處理。
 
 ```yaml
-- title: 【COVER】歌名 / 原唱
+- title: 歌名 / 原唱
+  type: cover
   youtube: dQw4w9WgXcQ
   authors: [魷魷, 多帕]
   roles: [Vocal Recording, Vocal Mixing]
@@ -180,9 +198,8 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 
 - **工作項目**：`roles` 顯示成縮圖左下角的深灰色圓角標籤。縮寫對照在 `tools/build.mjs` 的 `ROLE_SHORT`，沒列在裡面的顯示完整名稱；
   滑鼠停在標籤上會顯示完整名稱，搜尋也找得到完整名稱。
-- **類型**：標題開頭的【…】會從標題拿掉，變成縮圖右上角的方角色塊：`COVER` 藍色、`ORIGINAL` 桃紅色，
-  其他類型（`BGM`、`REARRANGE`、`SynthV`…）紫色。【收播BGM】【開場BGM】都顯示成 `BGM`，對照在 `TYPE_LABEL`；沒列在裡面的照【】裡的原文顯示。
-  標題沒有【…】就不顯示類型。
+- **類型**：`type` 欄位顯示成縮圖右上角的方角色塊：`COVER` 藍色、`ORIGINAL` 桃紅色，
+  其他類型（`BGM`、`REARRANGE`、`SynthV`）紫色。可用的值見上方「`type`：卡片右上角的類型標籤」，不寫就不顯示。
 - **播放器卡片**（`spotify`、`disco`、`media_html`）：疊在上面會擋住播放鍵，所以標籤改放在播放器下方。
 - **作者和日期**合成一行；**描述**只顯示兩行，被截掉時點一下可以展開／收合。
 - 樣式在 `src/index.html` 的 `<style>` 裡，搜尋「作品卡片（精簡版）」。
@@ -233,7 +250,8 @@ contact.01:
 
 | 欄位 | 必填 | 說明 |
 |---|---|---|
-| `title` | ✓ | 卡片標題，可以用 HTML |
+| `title` | ✓ | 卡片標題（只寫歌名，不要加【COVER】這類前綴），可以用 HTML |
+| `type` | | 類型標籤：`cover` / `original` / `bgm` / `rearrange` / `synthv`，不寫就不顯示（見「`type`：卡片右上角的類型標籤」） |
 | `youtube` / `spotify` / `disco` / `image` / `media_html` | 擇一 | 卡片上方的媒體。`disco` 是 disco.ac 嵌入網址；`media_html` 給特殊情況直接寫 HTML |
 | `authors` | | 作者名字列表。要連到特定網址可寫 `{name: 名字, url: 網址}` |
 | `roles` | ✓ | 工作項目，寫法見「`roles` 可以識別的寫法」 |

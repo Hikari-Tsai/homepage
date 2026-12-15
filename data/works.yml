@@ -1,13 +1,15 @@
 # 作品集資料：每個「- 」開頭的區塊是一張卡片。頁面上依日期由新到舊排列，沒有日期的排最後。
 # 欄位說明見 README.md。改完執行 node tools/build.mjs 產生 index.html（push 後也會自動產生）。
 
-- title: 【COVER】the EmpErroR 
+- title: the EmpErroR
+  type: cover
   youtube: N3IehI9hUec
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Mohog 1176, SSL BigSix, OC818
 
-- title: 【ORIGINAL】水面に咲いて
+- title: 水面に咲いて
+  type: original
   spotify: https://open.spotify.com/embed/track/1JV0NJRwjWbmcapW4GS4EB?utm_source=generator
   link: https://open.spotify.com/track/1JV0NJRwjWbmcapW4GS4EB
   authors: [水縹そまる]
@@ -15,210 +17,244 @@
   roles: [Vocal Recording]
   note: Recorded at 強力錄音室 with a U87, Urei 1073, BAE 1272 and Avid Pro Tools HD I/O 16x16 Analog Interface
 
-- title: 【COVER】恋するフォーチュンクッキー
+- title: 恋するフォーチュンクッキー
+  type: cover
   youtube: 22n1D68guEk
   authors: [魷魷]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【ORIGINAL】多魚的我們
+- title: 多魚的我們
+  type: original
   youtube: c7NPbpB5eZc
   authors: [魷魷, 多帕]
   roles: [Composition, Arrangement, Vocal Recording, Full Mixing]
   note: "強力錄音室, BAE1272, Tube-Tech CL1B, Neumann U87, Apogee Symphony I/O. Vocal producer: 徐逸卉"
 
-- title: 【ORIGINAL】負け犬同盟
+- title: 負け犬同盟
+  type: original
   youtube: ipCfbsUQV84
   authors: [魷魷, 多帕]
   roles: [Composition, Arrangement, Vocal Recording, Full Mixing]
   note: "強力錄音室, BAE1272, Tube-Tech CL1B, Neumann U87, Apogee Symphony I/O. Vocal producer: 徐逸卉"
 
-- title: 【ORIGINAL】冬は、別れを言わない
+- title: 冬は、別れを言わない
+  type: original
   youtube: DYcvEvNnS6M
   authors: [多帕]
   roles: [Composition, Arrangement, Full Mixing]
   filters: [full-mixing, compose, arrange, vocal-recording]
   note: "Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX. Vocal producer: 家家"
 
-- title: 【ORIGINAL】冬天．我們不說再見(中文版)
+- title: 冬天．我們不說再見(中文版)
+  type: original
   youtube: ZlMq4FrpyO8
   authors: [多帕]
   roles: [Composition, Arrangement, Vocal Recording, Full Mixing]
   note: "Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX. Vocal producer: 家家"
 
-- title: 【ORIGINAL】夏天．我們不說再見 feat.多帕
+- title: 夏天．我們不說再見 feat.多帕
+  type: original
   youtube: avq-BP9K0J8
   authors: [Hikari Tsai, 多帕]
   roles: [Composition, Arrangement, Vocal Recording, Full Mixing]
   note: "Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX. Vocal producer: 家家"
 
-- title: 【ORIGINAL】YuMelody 藍海夢境
+- title: YuMelody 藍海夢境
+  type: original
   youtube: JzR3RHLAA3g
   authors: [魷魷]
   roles: [Composition, Arrangement, Vocal Recording, Full Mixing]
   note: "強力錄音室, BAE1272, Tube-Tech CL1B, Neumann U87, Apogee Symphony I/O. Vocal producer: 徐逸卉"
 
-- title: 【ORIGINAL】不容失敗的初戀
+- title: 不容失敗的初戀
+  type: original
   spotify: https://open.spotify.com/embed/album/58ekaWRxBUntmTUBN2vBtl?utm_source=generator
   link: https://open.spotify.com/album/51w3oL6GHzp27LFNYv9plw
   authors: [大合虎子]
   roles: [Composition, Arrangement, Full Mixing]
   note: Home recording, YAMAHA AG03 + SENNHEISER e945
 
-- title: 【ORIGINAL】未完成的歌－DEMO原始創作集
+- title: 未完成的歌－DEMO原始創作集
+  type: original
   spotify: https://open.spotify.com/embed/album/51w3oL6GHzp27LFNYv9plw?utm_source=generator
   link: https://open.spotify.com/album/51w3oL6GHzp27LFNYv9plw
   authors: [Hikari]
   roles: [Composition, Arrangement, Rough Mixing]
   note: Songs I wrote ten years ago that never sold. I dug some favorites out of old hard drives, tidied them up and re-released them. All home-recorded, with no mixing. I kept hoping a client would buy them someday, but 10, then 15 years went by.
 
-- title: 【ORIGINAL】自魷的魷(魷魷同名曲)
+- title: 自魷的魷(魷魷同名曲)
+  type: original
   youtube: ncmTezp_VVE
   authors: [魷魷]
   roles: [Composition, Arrangement, Full Mixing]
   note: Home recording, RME Babyface Pro + SHURE MV7
 
-- title: 【ORIGINAL】不容失敗的初戀(清純版)
+- title: 不容失敗的初戀(清純版)
+  type: original
   youtube: Acd5eDr1IiU
   authors: [虎子]
   roles: [Composition, Arrangement, Full Mixing]
   note: Home recording, YAMAHA AG03 + SENNHEISER e945
   hidden: true
 
-- title: 【ORIGINAL】不容失敗的初戀(鴨肉版)
+- title: 不容失敗的初戀(鴨肉版)
+  type: original
   youtube: K4DP0JNA1WQ
   authors: [虎子]
   roles: [Composition, Arrangement, Full Mixing]
   note: Home recording, YAMAHA AG03 + SENNHEISER e945
   hidden: true
 
-- title: 【COVER】僕は...
+- title: 僕は...
+  type: cover
   youtube: Y4ELQY0-36A
   authors: [語風薯薯, 愛紗公主]
   roles: [Vocal Recording]
   note: Ensemble Music Studio, Mohog 1176, SSL BigSix, OC818
 
-- title: 【COVER】リードコントロール
+- title: リードコントロール
+  type: cover
   youtube: IfxJ-VsHdYo
   authors: [毛大福]
   roles: [Vocal Recording]
   note: Ensemble Music Studio, Mohog 1176, SSL BigSix, OC818
 
-- title: 【COVER】可愛くてごめん
+- title: 可愛くてごめん
+  type: cover
   youtube: l6hnMhl7h-8
   authors: [多帕]
   roles: [Vocal Recording]
   note: Ensemble Music Studio, SSL BigSix, OC818
 
-- title: 【COVER】食虫植物
+- title: 食虫植物
+  type: cover
   youtube: trrLxXbRjeM
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, SSL BigSix, OC818
 
-- title: 【COVER】寄り酔い / 和ぬか
+- title: 寄り酔い / 和ぬか
+  type: cover
   youtube: nJUj17dAa7A
   authors: [魷魷]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, SSL BigSix, OC818
 
-- title: 【COVER】一半一半
+- title: 一半一半
+  type: cover
   youtube: LVGBgsnDjx4
   authors: [余偉文]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Mohog 1176, SSL BigSix, OC818
 
-- title: 【ORIGINAL】沒有你的禮拜一好不習慣
+- title: 沒有你的禮拜一好不習慣
+  type: original
   youtube: LDZE4GmfSG8
   authors: [暖暖]
   roles: [Vocal Recording, Full Mixing]
   note: "Ensemble Music Studio, SSL BigSix, OC818. Producer: 余偉文"
 
-- title: 【COVER】海へ
+- title: 海へ
+  type: cover
   youtube: wt4FIWQEBhk
   authors: [柒藍]
   roles: [Arrangement, Vocal Recording, Full Mixing]
   note: Ensemble Music Studio, SSL BigSix, OC818
 
-- title: 【COVER】机さする / 青木遥
+- title: 机さする / 青木遥
+  type: cover
   youtube: RoRiINh8Klc
   authors: [多帕]
   roles: [Vocal Recording]
   note: Ensemble Music Studio, Mohog 1176, SSL BigSix, OC818
 
-- title: 【COVER】花に亡霊/ ヨルシカ
+- title: 花に亡霊/ ヨルシカ
+  type: cover
   youtube: GobiRp85-hY
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818
 
-- title: 【COVER】Endless Rain / X-Japan
+- title: Endless Rain / X-Japan
+  type: cover
   youtube: b1zcwZuvuTc
   authors: [多帕]
   roles: [Piano]
   note: Public piano at Daan Forest Park
 
-- title: 【COVER】フォニイ / ツミキ
+- title: フォニイ / ツミキ
+  type: cover
   youtube: P0lQq3Uh4CY
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818
 
-- title: 【ORIGINAL】以毅為名/成功高中114年成年禮原創曲
+- title: 以毅為名/成功高中114年成年禮原創曲
+  type: original
   youtube: U67Q4DI24_E
   authors: [成功高中]
   roles: [Vocal Recording, Full Mixing]
   note: Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818. Vocals and production by 家家, arrangement by 烏納姆, backing vocals by 多帕
 
-- title: 【ORIGINAL】未說完的夏天
+- title: 未說完的夏天
+  type: original
   youtube: ytPMWYQs7cQ
   authors: [月洛櫻]
   roles: [Vocal Recording, Full Mixing]
   note: "Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818. Vocal producer: 余偉文"
 
-- title: 【COVER】ラビットホール
+- title: ラビットホール
+  type: cover
   youtube: 0lAFji6ZHgo
   authors: [多帕]
   roles: [Vocal Recording]
   note: Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818. Mixed by 皮卡
 
-- title: 【COVER】バニー / すりぃ
+- title: バニー / すりぃ
+  type: cover
   youtube: P8Nr0E_Fh9o
   authors: [貝拉子]
   roles: [Vocal Recording, Vocal Mixing]
   note: "Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818. Vocal producer: 多帕"
 
-- title: 【COVER】バニー / すりぃ
+- title: バニー / すりぃ
+  type: cover
   youtube: ksoG_7AsUE0
   authors: [魷魷]
   roles: [Vocal Recording, Vocal Mixing]
   note: "Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818. Vocal producer: 多帕"
 
-- title: 【COVER】殘響散歌
+- title: 殘響散歌
+  type: cover
   youtube: -tlTog9WBcI
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, TubeTech CL-1B, SSL BigSix, OC818
 
-- title: 【COVER】敕勒歌
+- title: 敕勒歌
+  type: cover
   youtube: VGlbvwn7_og
   authors: [閻鈴]
   roles: [Vocal Mixing]
   note: Home recording, SSL 2 mk2 + Sennheiser MK4
 
-- title: 【COVER】你的微笑(One-Take)
+- title: 你的微笑(One-Take)
+  type: cover
   youtube: DE91YFYAtq4
   authors: [亞璐, 余偉文]
   roles: [Vocal Recording]
   note: "Two singers recorded together in one take, Ensemble Music Studio, SSL BigSix + OC818. Mixing engineer: 皮卡"
 
-- title: 【COVER】相信自己／太陽の楽園〜Promised Land〜
+- title: 相信自己／太陽の楽園〜Promised Land〜
+  type: cover
   youtube: i8-vqYfySPw
   authors: [極光39]
   roles: [Vocal Recording, Vocal Mixing]
   note: "Ensemble Music Studio, SSL BigSix + OC818. Vocal producer: 余偉文"
 
-- title: 【COVER】Bのリベンジ
+- title: Bのリベンジ
+  type: cover
   youtube: JZVKes8Kuss
   link: https://www.youtube.com/shorts/JZVKes8Kuss
   authors: [多帕]
@@ -226,88 +262,102 @@
   note: Ensemble Music Studio, SSL BigSix + OC818
   hidden: true
 
-- title: 【COVER】リードコントロール
+- title: リードコントロール
+  type: cover
   youtube: kAeNuXfjsOA
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, SSL BigSix + OC818
   hidden: true
 
-- title: 【COVER】カタオモイ - Aimer
+- title: カタオモイ - Aimer
+  type: cover
   youtube: UjFEIpLqjSI
   authors: [可樂月月]
   roles: [Vocal Recording, Vocal Mixing]
   note: "Ensemble Music Studio, SSL BigSix + OC818. Vocal producer: 余偉文"
 
-- title: 【COVER】Time Goes By (Short Version)
+- title: Time Goes By (Short Version)
+  type: cover
   youtube: asoEPsBP7-Q
   authors: [多帕]
   roles: [Piano, Vocal Recording, Vocal Mixing]
   filters: [vocal-recording, vocal-mixing]
   note: "Ensemble Music Studio, SSL BigSix + OC818, Piano: Korg SV2, Instrumental: Spectrasonics-Keyscape"
 
-- title: 【COVER】キャットラビング
+- title: キャットラビング
+  type: cover
   youtube: 9MD34Sa9n6w
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, SSL BigSix + OC818
 
-- title: 【COVER】ウィマーマ・サーガ
+- title: ウィマーマ・サーガ
+  type: cover
   youtube: 3bZd0bkQiWQ
   authors: [多帕]
   roles: [Vocal Recording(Remote), Vocal Mixing]
   note: Home recording, Audient iD4 + SHURE SM7B
 
-- title: 【ORIGINAL】映雪
+- title: 映雪
+  type: original
   youtube: x4B4LLqwLxc
   authors: [詩瑠]
   roles: [Vocal Recording, Full Mixing]
   note: "Ensemble Music Studio, SSL BigSix + OC818. Vocal producer: 余偉文"
 
-- title: 【ORIGINAL】此刻的禮物-The Present Moment-
+- title: 此刻的禮物-The Present Moment-
+  type: original
   youtube: XNEFMEYo1Do
   authors: [流川莉蘿, 傲拉拉, 暖暖, 咩花糖, 卡妮娜]
   roles: [Vocal Recording, Vocal Mixing]
   note: "Ensemble Music Studio, SSL BigSix + OC818. Vocal producer: 余偉文"
 
-- title: 【COVER】Call of Silence
+- title: Call of Silence
+  type: cover
   youtube: cyUgVrdJWbA
   authors: [Horsker 霍矢敋]
   roles: [Vocal Mixing]
   note: Home recording, RODE NT1 + RODE AI-1
 
-- title: 【COVER】單身狗之歌
+- title: 單身狗之歌
+  type: cover
   youtube: QD0gacdVsqg
   authors: [魷魷, 多帕]
   roles: [Vocal Recording(Remote), Vocal Mixing]
   note: Home recording, RME Babyface Pro + SHURE MV7 / Audient iD4 + SHURE SM7B
 
-- title: 【COVER】IRIS OUT
+- title: IRIS OUT
+  type: cover
   youtube: tnUAL9MFcnM
   authors: [魷魷]
   roles: [Vocal Recording(Remote), Vocal Mixing]
   note: Home recording, RME Babyface Pro + SHURE MV7
 
 - title: 霞(全專輯人聲錄音)
+  type: original
   spotify: https://open.spotify.com/embed/album/5d3n6qsnhgm1GV53yLk0Zd?utm_source=generator
   link: https://open.spotify.com/album/5d3n6qsnhgm1GV53yLk0Zd?si=mPdPXeiYTwCkRDLCe-jBew
   authors: [宋德鶴]
   roles: [Vocal Recording]
   note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
 
-- title: 【COVER】食虫植物 / 理芽
+- title: 食虫植物 / 理芽
+  type: cover
   youtube: JZe6Otg6QTw
   authors: [安潔妲莉幽爾]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】カイコ / DECO*27
+- title: カイコ / DECO*27
+  type: cover
   youtube: gEdiQ7uAx6g
   authors: [多帕]
   roles: [Vocal Recording(Remote), Vocal Mixing]
   note: Remote home recording, Audient iD4 + SHURE SM7B
 
-- title: 【ORIGINAL】EVER GREEN / DW
+- title: EVER GREEN / DW
+  type: original
   disco: https://hmusic.disco.ac/e/t/157078608?download=true&s=goFGQjIjZM2jXAIrZDWaFTtZtKU%3AAHaCbCzh&artwork=true&color=%2332B57C&theme=white
   link: https://www.youtube.com/watch?v=n7IDYLrVn4A
   popup: true
@@ -315,30 +365,35 @@
   roles: [Full Mixing]
   note: Entry for the Golden Mix 2025 mixing contest
 
-- title: 【COVER】まかせろり / いな
+- title: まかせろり / いな
+  type: cover
   youtube: TltBxY97FRY
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】まかせろり / いな
+- title: まかせろり / いな
+  type: cover
   youtube: n7IDYLrVn4A
   authors: [魷魷]
   roles: [Vocal Recording(Remote), Vocal Mixing]
   note: Remote home recording, RME Babyface Pro + SHURE MV7
 
-- title: 【COVER】Buffer / Empty old City
+- title: Buffer / Empty old City
+  type: cover
   youtube: eew7QfOF4R0
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】沒出息
+- title: 沒出息
+  type: cover
   youtube: qiDMmJRktBk
   authors: [可樂月月]
   roles: [Vocal Mixing]
 
-- title: 【COVER】Magia(阿卡貝拉版)/Kalafina
+- title: Magia(阿卡貝拉版)/Kalafina
+  type: cover
   link: https://x.com/Elina_Miyamori/status/1986657870872780879
   popup: true
   authors: [宮森えりな, 蜜提妮雅]
@@ -348,97 +403,113 @@
   media_html: |
     <blockquote data-type="iframe" class="twitter-tweet" data-media-max-width="560"><p lang="zh" dir="ltr"><a href="https://twitter.com/hashtag/%E5%A6%AE%E9%99%AA%E8%9C%9C%E5%94%B1?src=hash&amp;ref_src=twsrc%5Etfw">#妮陪蜜唱</a> <a href="https://twitter.com/hashtag/%E5%A6%AE%E5%80%91%E5%BF%AB%E5%87%BA%E9%81%93?src=hash&amp;ref_src=twsrc%5Etfw">#妮們快出道</a> <br>血包們中午奈安!<br>嘗試和蜜提妮雅合唱了MAGIA🦇✨<br>謝謝小光老師幫我做微調🥺<a href="https://twitter.com/hikari_tsai?ref_src=twsrc%5Etfw">@hikari_tsai</a> <br><br>MAGIA是我入坑魔法少女小圓超級喜歡的一首曲子之一<br>衝著情懷跟著一起合唱了✨<br>謝謝蜜提妮亞辦這個合唱小活動嘿嘿🩷✨<br><br>👉活動情報來源在這裡：<a href="https://t.co/TkncKJeQ8S">https://t.co/TkncKJeQ8S</a> <a href="https://t.co/zjbeGU7Xwq">pic.twitter.com/zjbeGU7Xwq</a></p>&mdash; 宮森えりな 🦇吸血鬼Vtuber 🧛‍♀️ (@Elina_Miyamori) <a href="https://twitter.com/Elina_Miyamori/status/1986657870872780879?ref_src=twsrc%5Etfw">November 7, 2025</a></blockquote>
 
-- title: 【COVER】沒出息
+- title: 沒出息
+  type: cover
   youtube: yqw78x9d1oo
   authors: [余偉文, 亞璐]
   roles: [Arrangement, Vocal Recording, Vocal Mixing]
   note: Ensemble Music Center, both singers recorded together in one take, OC16 + OC818, SSL Big SiX
 
-- title: 【COVER】真的傻
+- title: 真的傻
+  type: cover
   youtube: 09UQ5dcvaGk
   authors: [亞璐]
   roles: [Vocal Recording, Vocal Mixing]
   note: "大禾音樂錄音室. Vocal producer: 林尚德"
 
-- title: 【COVER】愛言葉ii
+- title: 愛言葉ii
+  type: cover
   youtube: mf2GIhukSwk
   authors: [宮森えりな]
   roles: [Vocal Recording(Remote), Vocal Mixing]
   note: Remote home recording, AG03 + condenser mic (unknown brand)
 
-- title: 【COVER】月之少女哥倫比婭 銀月之庭「月亮的愛女不再行走於常世」
+- title: 月之少女哥倫比婭 銀月之庭「月亮的愛女不再行走於常世」
+  type: cover
   youtube: 01YCt3oBlTk
   authors: [閻鈴]
   roles: [Vocal Remixing]
   note: Home recording, SSL 2 mk2 + Sennheiser MK4
 
-- title: 【COVER】水星記
+- title: 水星記
+  type: cover
   youtube: 6HznubWLeNo
   authors: [冰上夢凌]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】オツキミリサイタル / じん
+- title: オツキミリサイタル / じん
+  type: cover
   youtube: 52g1zsI_niE
   authors: [多帕]
   roles: [Vocal Recording]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX. Mixed by 皮卡 (open for commissions)
 
-- title: 【COVER】『革命道中 - On The Way』acoustic ver.
+- title: 『革命道中 - On The Way』acoustic ver.
+  type: cover
   youtube: 1Z6pQbbF6ns
   authors: [Horsker 霍矢敋]
   roles: [Vocal Mixing]
   note: Home recording, RODE NT1 + RODE AI-1
 
-- title: 【COVER】GOLDEN
+- title: GOLDEN
+  type: cover
   youtube: d_d8o8zLcWc
   authors: [艾茵莉思Aynlice]
   roles: [Vocal Recording]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX. Mixed by 皮卡 (open for commissions)
 
-- title: 【COVER】やらないか(中文版快來一發吧！)
+- title: やらないか(中文版快來一發吧！)
+  type: cover
   youtube: EpXxEXIfQYI
   authors: [魷魷]
   roles: [Vocal Mixing]
   note: Home recording, RME Babyface Pro + SHURE MV7
 
-- title: 【COVER】不枉
+- title: 不枉
+  type: cover
   youtube: lkeQlX36XQA
   authors: [余偉文]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】DECO*27-モニタリング(BEST FRIEND REMIX)
+- title: DECO*27-モニタリング(BEST FRIEND REMIX)
+  type: cover
   youtube: h9vmS9BgROY
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】DECO*27-モニタリング(BEST FRIEND REMIX)
+- title: DECO*27-モニタリング(BEST FRIEND REMIX)
+  type: cover
   youtube: xndibZT6klc
   authors: [魷魷]
   roles: [Vocal Recording(Remote), Vocal Mixing]
   note: Remote home recording, RME Babyface Pro + SHURE MV7
 
-- title: 【COVER】DECO*27-モニタリング
+- title: DECO*27-モニタリング
+  type: cover
   youtube: qo-J_jehnvM
   authors: [極光39]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】チェリーポップ
+- title: チェリーポップ
+  type: cover
   youtube: H72V83l5xls
   authors: [多帕]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】チェリーポップ
+- title: チェリーポップ
+  type: cover
   youtube: 6hlDewPWdvE
   authors: [魷魷]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】ハッピーラッキーチャッピー
+- title: ハッピーラッキーチャッピー
+  type: cover
   youtube: JhQOE7O64cQ
   popup: false
   authors: [多帕]
@@ -446,14 +517,16 @@
   filters: [vocal-mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】月牙灣
+- title: 月牙灣
+  type: cover
   youtube: r4_zk1j1ZSc
   popup: false
   authors: [死大福STAFF]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX, one-take recording
 
-- title: 【收播BGM】HATP OF THE STARLIT LAKE
+- title: HATP OF THE STARLIT LAKE
+  type: bgm
   link: https://www.twitch.tv/yuyu4vtuber/clip/TentativeNaiveTardigradeEleGiggle-0Cf0cPzFJCAKZnCA
   authors: [魷魷]
   roles: [Composition, BGM]
@@ -465,7 +538,8 @@
     </video>
     </a>
 
-- title: 【開場BGM】10x The Flames
+- title: 10x The Flames
+  type: bgm
   link: "#"
   authors: [小光]
   roles: [Composition, BGM]
@@ -474,7 +548,8 @@
     <img data-src="one-page/images/videos/HikariLoading.gif" width="640" alt="Hikari Loading animation" loading="lazy">
     </a>
 
-- title: 【ORIGINAL】FIRST CHOICE
+- title: FIRST CHOICE
+  type: original
   disco: https://hmusic.disco.ac/e/t/162397588?download=true&s=euKBOIKLCSQdTRaN4iF6c_Bs_Kc%3AiNzTh8eC&artwork=true&color=%2332B57C&theme=white
   link: https://s.disco.ac/eoofriziwxwb
   popup: true
@@ -482,7 +557,8 @@
   roles: [Full Mixing]
   note: Entry for the 2025 SUMMER MIXING CONTEST
 
-- title: 【COVER】桜日和とタイムマシン
+- title: 桜日和とタイムマシン
+  type: cover
   youtube: X1wYgo6uNHk
   popup: false
   authors: [天櫻咲樂]
@@ -490,42 +566,49 @@
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
 - title: 如月(迷你專輯)
+  type: original
   spotify: https://open.spotify.com/embed/album/2vw9lZRZ6AlBy7i0OyZ2ow?utm_source=generator
   link: https://open.spotify.com/album/2vw9lZRZ6AlBy7i0OyZ2ow?si=mPdPXeiYTwCkRDLCe-jBew
   authors: [宋德鶴]
   roles: [Vocal Recording]
   note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
 
-- title: 【COVER】旦那様とのラブラブ・ラブソング
+- title: 旦那様とのラブラブ・ラブソング
+  type: cover
   youtube: p_H9wz1tfBU
   authors: [魷魷, 多帕]
   roles: [Vocal Mixing]
   note: Home recording, RME Babyface Pro + SHURE MV7 / Audient iD4 + SHURE SM7B
 
-- title: 【COVER】買你/魏如萱
+- title: 買你/魏如萱
+  type: cover
   youtube: Dy--H5C-w8I
   authors: [魷魷, 伊糯姆]
   roles: [Vocal Recording(Remote), Full Mixing]
   note: "Remote home recording, RME Babyface Pro + SHURE MV7, SHURE MV7i. Re-arrangement: 可希. Vocal production: 余偉文"
 
-- title: 【COVER】絶絶絶絶対聖域
+- title: 絶絶絶絶対聖域
+  type: cover
   youtube: LT2pQUP4DTA
   authors: [瓦西瓦瓦Vaswawa]
   roles: [Vocal Mixing]
 
-- title: 【COVER】TOMBOY
+- title: TOMBOY
+  type: cover
   youtube: t-IkJvzUQPA
   authors: [雪迎]
   roles: [Vocal Mixing]
   note: Audient EVO4 + SHURE SM7B
 
-- title: 【COVER】無樂不作
+- title: 無樂不作
+  type: cover
   youtube: x22ULB2H2EM
   authors: [Horsker 霍矢敋]
   roles: [Vocal Mixing]
   note: Home recording, RODE NT1 + RODE AI-1
 
 - title: 霞
+  type: original
   spotify: https://open.spotify.com/embed/track/4IdPBhbIVOjbYF96uvsmPK?utm_source=generator
   spotify_height: 152
   link: https://open.spotify.com/track/4IdPBhbIVOjbYF96uvsmPK?si=4a3495c4b08745df
@@ -534,6 +617,7 @@
   note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
 
 - title: 三年後的大雪
+  type: original
   spotify: https://open.spotify.com/embed/track/5wPSDvBFCJa7vGUy0dw92V?utm_source=generator
   spotify_height: 152
   link: https://www.kkbox.com/tw/tc/song/8qHs-7a8YrrZNAk7Df
@@ -542,6 +626,7 @@
   note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Apogee Symphony
 
 - title: 淵
+  type: original
   spotify: https://open.spotify.com/embed/track/0JHjA5R4aBfcrnYZnb2YMU?utm_source=generator
   spotify_height: 152
   link: https://www.kkbox.com/tw/tc/song/8qHs-7a8YrrZNAk7Df
@@ -549,81 +634,95 @@
   roles: [Vocal Recording]
   note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Apogee Symphony
 
-- title: 【COVER】チャイナアドバイス (China Advice)
+- title: チャイナアドバイス (China Advice)
+  type: cover
   youtube: DwHGtHpe-Xg
   authors: [Ikusen(小千)]
   roles: [Vocal Mixing]
 
-- title: 【COVER】みむかゥわナイストライ
+- title: みむかゥわナイストライ
+  type: cover
   youtube: vytWhQUWboM
   authors: [宮森えりな]
   roles: [Vocal Recording(Remote), Vocal Mixing]
 
-- title: 【改編曲】可希的狗(改編貴社的狗)
+- title: 可希的狗(改編貴社的狗)
+  type: rearrange
   youtube: 6VkkfUlDgic
   authors: [Hikari, 毛大福]
   roles: [Re-Arrangement, Recording, Full Mixing]
   note: "A fan-made adaptation for 可希's birthday, used with the original author's permission. Home recording. Hikari: Apogee Quartet + SHURE SM58; 毛大福: SHURE MV7i"
 
-- title: 【COVER】みむかゥわナイストライ
+- title: みむかゥわナイストライ
+  type: cover
   youtube: Z4rZOLibiKo
   authors: [魷魷]
   roles: [Vocal Mixing]
   note: Home recording, RME Babyface Pro + SHURE MV7
 
-- title: 【COVER】愛💛スクリ～ム！
+- title: 愛💛スクリ～ム！
+  type: cover
   youtube: WFRQokea3CU
   authors: [魷魷]
   roles: [Vocal Mixing]
   note: Home recording, RME Babyface Pro + SHURE MV7
 
-- title: 【COVER】愛💛スクリ～ム！
+- title: 愛💛スクリ～ム！
+  type: cover
   youtube: C0KRQ3ka0fA
   authors: [宮森えりな]
   roles: [Vocal Recording(Remote), Vocal Mixing]
 
-- title: 【COVER】真的傻
+- title: 真的傻
+  type: cover
   youtube: kEyEfpmXwqM
   link: https://www.youtube.com/watch?v=v8pRt9eNEfs
   authors: [亞璐]
   roles: [Live Recording]
   note: 大禾音樂錄音室
 
-- title: 【COVER】月牙灣
+- title: 月牙灣
+  type: cover
   youtube: v8pRt9eNEfs
   authors: [望夜]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【COVER】踊
+- title: 踊
+  type: cover
   youtube: bTiXlO5L7PE
   authors: [雪迎]
   roles: [Vocal Mixing]
   note: Audient EVO4 + SHURE SM7B
 
-- title: 【COVER】アイドル
+- title: アイドル
+  type: cover
   youtube: 6bzrJANIl4k
   authors: [艾因莉思]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【SynthV歌声合成】人魚の歌
+- title: 人魚の歌
+  type: synthv
   youtube: Qs5TL7aBrOg
   authors: [夏語遙]
   roles: [SynthV Tune, Vocal Mixing]
 
-- title: 【COVER】大魚
+- title: 大魚
+  type: cover
   youtube: rB-mmZGemdM
   authors: [家家]
   roles: [Vocal Recording, Vocal Mixing]
   note: Ensemble Music Studio, Austrian Audio OC818 + SSL BIG SIX
 
-- title: 【BGM】紀錄片《蛹》
+- title: 紀錄片《蛹》
+  type: bgm
   youtube: UzgZi0mDEv8
   authors: [公共電視]
   roles: [SFX, BGM, Foley]
 
-- title: 【BGM】紀錄片《暴民》
+- title: 紀錄片《暴民》
+  type: bgm
   youtube: C-Mo1pvOXFg
   authors: [唐吉軻德工作室]
   roles: [SFX, BGM, Foley]

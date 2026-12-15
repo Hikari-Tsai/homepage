@@ -28,13 +28,12 @@ const ROLE_SHORT = {
 	'SynthV Tune': 'SynthV', 'MIDI Mockup': 'Mockup', 'Mastering': 'Master', 'Recording': 'Rec',
 	'Live Recording': 'Live Rec', 'Producter': 'Producer',
 };
-// 標題開頭的【類型】會移到圖片右上角的標籤（沒列在這裡的照原文顯示）
+// 作品的 type 欄位 → 圖片右上角類型標籤的文字（只認得這幾種，寫錯會報錯）
 const TYPE_LABEL = {
-	'COVER': 'COVER', 'ORIGINAL': 'ORIGINAL', 'BGM': 'BGM', '收播BGM': 'BGM', '開場BGM': 'BGM',
-	'改編曲': 'REARRANGE', 'SynthV歌声合成': 'SynthV',
+	cover: 'COVER', original: 'ORIGINAL', bgm: 'BGM', rearrange: 'REARRANGE', synthv: 'SynthV',
 };
 const KNOWN_KEYS = new Set(['title', 'youtube', 'spotify', 'spotify_height', 'disco', 'image', 'image_link',
-	'link', 'popup', 'authors', 'roles', 'filters', 'note', 'media_html', 'hidden', 'date']);
+	'link', 'popup', 'authors', 'roles', 'filters', 'note', 'media_html', 'hidden', 'date', 'type']);
 
 const works = yaml.load(readFileSync(p('data/works.yml'), 'utf8')) || [];
 const authors = yaml.load(readFileSync(p('data/authors.yml'), 'utf8')) || {};
@@ -49,6 +48,10 @@ const problems = [];
 works.forEach((w, i) => {
 	const where = `第 ${i + 1} 筆（${w.title ?? '無標題'}）`;
 	for (const k of Object.keys(w)) if (!KNOWN_KEYS.has(k)) problems.push(`${where}：不認得的欄位「${k}」`);
+	if (w.type != null && !(w.type in TYPE_LABEL))
+		problems.push(`${where}：type「${w.type}」不認得，可以用 ${Object.keys(TYPE_LABEL).join(' / ')}（或不寫）`);
+	if (/^\s*[【\[]/.test(w.title ?? ''))
+		problems.push(`${where}：標題開頭不要寫【類型】，請改用 type 欄位（例如 type: cover）`);
 	if (w.youtube && !/^[\w-]{11}$/.test(w.youtube)) problems.push(`${where}：youtube 應該是 11 碼影片 ID`);
 	for (const r of w.roles ?? []) if (!(r in ROLE_FILTER) && !w.filters && r !== 'Rough Mixing')
 		problems.push(`${where}：角色「${r}」沒有對應的篩選分類，請在 tools/build.mjs 的 ROLE_FILTER 加上，或在作品加 filters`);
@@ -165,10 +168,6 @@ function mediaHtml(w) {
 	return w.media_html.trimEnd().split('\n');
 }
 
-function splitTitle(t) {
-	const m = /^【([^】]+)】\s*(.+)$/.exec(t ?? '');
-	return m ? { type: TYPE_LABEL[m[1]] ?? m[1], name: m[2] } : { type: null, name: t };
-}
 // 類型標籤的配色：COVER、ORIGINAL 各一色，其他類型共用一色
 function typeClass(type) {
 	return type === 'COVER' ? 'type-cover' : type === 'ORIGINAL' ? 'type-original' : 'type-other';
@@ -186,7 +185,7 @@ function card(w) {
 	const L = [];
 	L.push(`<div class="entry col-md-4 col-sm-6 col-12${filters.length ? ' ' + filters.join(' ') : ''}">`);
 	L.push(`\t<div class="grid-inner">`);
-	const { type, name } = splitTitle(w.title);
+	const type = w.type ? TYPE_LABEL[w.type] : null;
 	// YouTube 縮圖和圖片：標籤疊在圖片角落；播放器（Spotify、DISCO 等）會被擋住，改放在下方
 	const overlay = Boolean(w.youtube || w.image);
 	const chips = roleChips(w, type);
@@ -199,7 +198,7 @@ function card(w) {
 		L.push(`\t\t<div class="work-tags work-tags-inline">${type ? `<span class="work-type ${typeClass(type)}">${esc(type)}</span>` : ''}${chips}</div>`);
 	if (w.title) {
 		L.push(`\t\t<div class="entry-title">`);
-		L.push(`\t\t\t<h2><a ${popup ? 'data-fancybox ' : ''}href="${attr(link)}">${name}</a></h2>`);
+		L.push(`\t\t\t<h2><a ${popup ? 'data-fancybox ' : ''}href="${attr(link)}">${w.title}</a></h2>`);
 		L.push(`\t\t</div>`);
 	}
 	const meta = [];
