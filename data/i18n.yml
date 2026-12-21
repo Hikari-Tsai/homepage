@@ -432,20 +432,305 @@ contact.31:
   en: "Preparing Files &amp; Recording"
   ja: "ファイルの準備と録音"
 
-contact.32:
-  zh: "<b>[Vocal Mix]</b>請提供齊頭卡拉帶與Vocal錄音分軌(若由Hikari錄音則不需提供分軌)"
-  en: "<b>[Vocal Mix]</b> Please provide the instrumental and vocal stems, all starting from the same point (not needed if Hikari records the vocals)"
-  ja: "<b>[Vocal Mix]</b> 頭揃えしたインストとボーカルのパラデータをご用意ください（Hikariが録音する場合は不要です）"
+prep.intro:
+  zh: "混音的成果有一大半取決於拿到的素材。只要照下面的方式準備，通常能省掉很多來回確認的時間。"
+  en: "A great mix starts with good source files. Preparing them as described below saves a lot of back-and-forth."
+  ja: "ミックスの仕上がりは素材で大きく決まります。以下のとおりに準備していただくと、やり取りの手間を大きく減らせます。"
 
-contact.33:
-  zh: "<b>[Multitracks Full Mix]</b> 請準備24bits, 48kHz的分軌檔案，檔案齊頭，可接受ProTools Session檔案"
-  en: "<b>[Multitracks Full Mix]</b> Please prepare 24-bit / 48 kHz stems, all starting from the same point. Pro Tools sessions are accepted."
-  ja: "<b>[Multitracks Full Mix]</b> 24bit／48kHzのパラデータを頭揃えでご用意ください。Pro Toolsのセッションファイルにも対応しています。"
+prep.sum1:
+  zh: "<b>[Vocal Mix]</b> 立體聲卡拉帶＋單聲道人聲分軌（委託 Hikari 錄音則不需提供分軌）"
+  en: "<b>[Vocal Mix]</b> A stereo backing track plus mono vocal stems (no stems needed if Hikari records you)"
+  ja: "<b>[Vocal Mix]</b> ステレオのカラオケ音源＋モノラルのボーカル素材（Hikariが録音する場合、ボーカル素材は不要）"
 
-contact.34:
-  zh: "<b>[SSL Full Mix]</b> 請準備24bits, 48kHz的分軌檔案，檔案齊頭，可接受ProTools Session檔案"
-  en: "<b>[SSL Full Mix]</b> Please prepare 24-bit / 48 kHz stems, all starting from the same point. Pro Tools sessions are accepted."
-  ja: "<b>[SSL Full Mix]</b> 24bit／48kHzのパラデータを頭揃えでご用意ください。Pro Toolsのセッションファイルにも対応しています。"
+prep.sum2:
+  zh: "<b>[Full Mix]</b> 24-bit／48kHz 齊頭分軌，可接受 Pro Tools Session"
+  en: "<b>[Full Mix]</b> 24-bit/48kHz stems that all start at 0:00. Pro Tools sessions are welcome"
+  ja: "<b>[Full Mix]</b> 24bit／48kHz、頭を揃えたパラデータ。Pro Toolsセッションも可"
+
+prep.more:
+  zh: "詳細說明"
+  en: "Details"
+  ja: "詳しく見る"
+
+prep.h_plan:
+  zh: "依方案準備的檔案"
+  en: "Files for each plan"
+  ja: "プラン別に必要なファイル"
+
+prep.vocal_title:
+  zh: "<b>[Vocal Mix]</b> 僅有人聲混音"
+  en: "<b>[Vocal Mix]</b> Vocals-only mix"
+  ja: "<b>[Vocal Mix]</b> ボーカルのみのミックス"
+
+prep.vocal1:
+  zh: "<b>卡拉帶：</b>一軌立體聲，請用 WAV 或 AIFF，盡量提供最高音質的版本。"
+  en: "<b>Backing track:</b> one stereo track in WAV or AIFF, at the highest quality you can get."
+  ja: "<b>カラオケ音源：</b>ステレオ1トラック。WAVまたはAIFFで、できるだけ高音質のものをご用意ください。"
+
+prep.vocal2:
+  zh: "<b>人聲分軌：</b>主唱、和聲、Rap、口白等每一層各自一個單聲道檔案，數量不限。"
+  en: "<b>Vocal stems:</b> one mono file per layer (lead, harmonies, rap, spoken parts, etc.), as many as you need."
+  ja: "<b>ボーカル素材：</b>メイン、ハモリ、ラップ、セリフなど、レイヤーごとにモノラルで1ファイルずつ。数に制限はありません。"
+
+prep.vocal3:
+  zh: "<b>委託 Hikari 錄音：</b>不用準備人聲分軌，帶著卡拉帶和歌詞來錄音室就好。"
+  en: "<b>Recording with Hikari:</b> no vocal stems needed. Just bring the backing track and lyrics to the studio."
+  ja: "<b>Hikariに録音を依頼する場合：</b>ボーカル素材は不要です。カラオケ音源と歌詞を持ってスタジオにお越しください。"
+
+prep.full_title:
+  zh: "<b>[Full Mix]</b> 包含樂器分軌的多軌混音"
+  en: "<b>[Full Mix]</b> Multitrack mix including instrument stems"
+  ja: "<b>[Full Mix]</b> 楽器パラを含むマルチトラックミックス"
+
+prep.full1:
+  zh: "<b>分軌：</b>每個樂器和人聲各自輸出一軌，格式 WAV，24-bit／48kHz，依照類型選擇立體聲或單聲道。"
+  en: "<b>Stems:</b> export each instrument and vocal as its own WAV track at 24-bit/48kHz, in stereo or mono to suit the source."
+  ja: "<b>パラデータ：</b>楽器とボーカルをそれぞれ1トラックずつ、WAV・24bit／48kHzで書き出してください。ステレオかモノラルかは素材に合わせて選んでください。"
+
+prep.full2:
+  zh: "<b>Pro Tools：</b>可以直接提供 Pro Tools Session（請連同 Audio Files 資料夾一起打包）。"
+  en: "<b>Pro Tools:</b> you can send a Pro Tools session (zip it together with its Audio Files folder)."
+  ja: "<b>Pro Tools：</b>Pro Toolsセッションでも受け付けます（Audio Filesフォルダと一緒にまとめてください）。"
+
+prep.full3:
+  zh: "<b>MIDI 音源：</b>請先輸出成音訊再提供，建議同時提供人聲（LV／BV）的 MIDI，方便製作。"
+  en: "<b>MIDI instruments:</b> render them to audio first. Sending MIDI for the vocals (LV/BV) as well is recommended, as it helps production."
+  ja: "<b>MIDI音源：</b>先にオーディオに書き出してからお送りください。ボーカル（LV／BV）のMIDIもあわせていただけると作業がスムーズです。"
+
+prep.h_format:
+  zh: "檔案格式與輸出方式"
+  en: "File format and export"
+  ja: "ファイル形式と書き出し方"
+
+prep.fmt1:
+  zh: "<b>齊頭：</b>所有檔案都要從歌曲的同一個起點（第 0 秒）開始輸出。"
+  en: "<b>Same start point:</b> export every file from the same point (0:00) of the song."
+  ja: "<b>頭揃え：</b>すべてのファイルを曲の同じ開始位置（0秒）から書き出してください。"
+
+prep.fmt2:
+  zh: "<b>格式：</b>24-bit／48kHz。"
+  en: "<b>Format:</b> 24-bit/48kHz."
+  ja: "<b>形式：</b>24bit／48kHz。"
+
+prep.fmt3:
+  zh: "<b>不要加效果：</b>人聲和樂器請提供「乾」的檔案，不加殘響。如果有喜歡的效果，可以在乾聲之外另外附一份加了效果的版本當 Reference。"
+  en: "<b>No effects:</b> send dry vocals and instruments with no reverb. If you like a particular effect, add a processed version as a reference alongside the dry files."
+  ja: "<b>エフェクトなし：</b>ボーカルも楽器もリバーブをかけない「ドライ」な状態でお送りください。好みのエフェクトがあれば、ドライ素材とは別にエフェクト入りのものをリファレンスとして添えてください。"
+
+prep.fmt4:
+  zh: "<b>音量：</b>不要做 Normalize，也不要破音，峰值大約落在 −6 dBFS 左右最理想。"
+  en: "<b>Level:</b> don’t normalize, and avoid clipping. Peaks around −6 dBFS are ideal."
+  ja: "<b>音量：</b>ノーマライズはせず、音割れしないようにしてください。ピークが−6 dBFS前後なのが理想です。"
+
+prep.fmt5:
+  zh: "<b>檔名：</b>請用看得懂的英文標注，例如 <code>Lead Vocal.wav</code>、<code>Backing.wav</code>、<code>EGT.wav</code>。"
+  en: "<b>File names:</b> use clear English names, such as <code>Lead Vocal.wav</code>, <code>Backing.wav</code> or <code>EGT.wav</code>."
+  ja: "<b>ファイル名：</b><code>Lead Vocal.wav</code>、<code>Backing.wav</code>、<code>EGT.wav</code>のように、わかりやすい英語で付けてください。"
+
+prep.h_extra:
+  zh: "請一併提供"
+  en: "Please also include"
+  ja: "あわせてお送りいただきたいもの"
+
+prep.ext1:
+  zh: "<b>基本資訊：</b>歌名、BPM、調性。"
+  en: "<b>Basics:</b> song title, BPM and key."
+  ja: "<b>基本情報：</b>曲名、BPM、キー。"
+
+prep.ext2:
+  zh: "<b>歌詞：</b>和聲的段落請標註出來。"
+  en: "<b>Lyrics:</b> with the harmony parts marked."
+  ja: "<b>歌詞：</b>ハモリのパートがわかるように印をつけてください。"
+
+prep.ext3:
+  zh: "<b>參考曲：</b>1～2 首喜歡的混音風格，可以是 YouTube 或 Spotify 連結。"
+  en: "<b>References:</b> 1–2 songs whose mix you like (YouTube or Spotify links are fine)."
+  ja: "<b>参考曲：</b>好きなミックスの曲を1〜2曲（YouTubeやSpotifyのリンクでOK）。"
+
+prep.ext4:
+  zh: "<b>特別需求：</b>例如人聲要很突出、想要偏乾、需要做 Short 版本等。"
+  en: "<b>Special requests:</b> for example, vocals up front, a drier sound, or a short version."
+  ja: "<b>ご要望：</b>ボーカルを前に出したい、ドライめにしたい、ショート版が必要、など。"
+
+prep.ext5:
+  zh: "<b>傳檔方式：</b>把所有檔案壓縮成一個 zip，用 Google Drive、Dropbox 等雲端連結分享。"
+  en: "<b>Sending files:</b> zip everything into one file and share it via a cloud link such as Google Drive or Dropbox."
+  ja: "<b>送り方：</b>すべてのファイルを1つのzipにまとめ、Google DriveやDropboxなどのクラウドリンクで共有してください。"
+
+prep.h_rec:
+  zh: "錄音"
+  en: "Recording"
+  ja: "録音"
+
+prep.rec_studio:
+  zh: "<b>[錄音室錄音]</b>"
+  en: "<b>[Studio recording]</b>"
+  ja: "<b>[スタジオ録音]</b>"
+
+prep.rec1:
+  zh: "<b>地點：</b>汐止強力錄音室，或光華商場附近的私人錄音室，由 Hikari 現場收音。"
+  en: "<b>Location:</b> 強力錄音室 in Xizhi, or a private studio near Guanghua Digital Plaza, with Hikari recording on-site."
+  ja: "<b>場所：</b>汐止の強力錄音室、または光華商場近くのプライベートスタジオで、Hikariがその場で録音します。"
+
+prep.rec2:
+  zh: "<b>事前準備：</b>請先熟悉歌曲和歌詞，錄音前做好暖聲。可以帶慣用的耳機或飲用水。"
+  en: "<b>Before the session:</b> learn the song and lyrics well and warm up before recording. Feel free to bring your own headphones and water."
+  ja: "<b>事前準備：</b>曲と歌詞をしっかり覚え、録音前に発声練習をしておいてください。使い慣れたヘッドホンや飲み物を持参してもかまいません。"
+
+prep.rec_home:
+  zh: "<b>[自己錄音／遠端錄音]</b>"
+  en: "<b>[Self-recording / remote recording]</b>"
+  ja: "<b>[宅録／リモート録音]</b>"
+
+prep.home1:
+  zh: "<b>環境：</b>選安靜、回音少的空間，例如衣櫃前、掛滿衣服或窗簾的房間。關掉冷氣、風扇和冰箱這類會發出噪音的電器。"
+  en: "<b>Room:</b> pick a quiet space with little echo, such as in front of a closet or a room full of clothes or curtains. Turn off noisy appliances like air conditioners, fans and fridges."
+  ja: "<b>環境：</b>静かで響きの少ない場所を選んでください（クローゼットの前、服やカーテンの多い部屋など）。エアコン、扇風機、冷蔵庫などノイズの出る家電は止めてください。"
+
+prep.home2:
+  zh: "<b>麥克風：</b>嘴巴和麥克風保持 10～20 公分，加上防噴罩。"
+  en: "<b>Mic:</b> keep 10–20 cm between your mouth and the mic, and use a pop filter."
+  ja: "<b>マイク：</b>口とマイクの距離は10〜20cmにして、ポップガードを付けてください。"
+
+prep.home3:
+  zh: "<b>音量：</b>調整輸入增益，讓最大聲的地方大約在 −12～−6 dBFS，寧可小聲一點也不要破音。"
+  en: "<b>Level:</b> set the input gain so the loudest parts peak around −12 to −6 dBFS. A little too quiet is far better than clipping."
+  ja: "<b>音量：</b>一番大きいところが−12〜−6 dBFS程度になるよう入力ゲインを調整してください。音割れするより、少し小さめのほうがずっと良いです。"
+
+prep.home4:
+  zh: "<b>耳機：</b>請戴耳機聽伴奏，避免伴奏聲音被收進麥克風。"
+  en: "<b>Headphones:</b> listen to the backing track on headphones so it doesn’t bleed into the mic."
+  ja: "<b>ヘッドホン：</b>伴奏はヘッドホンで聴き、マイクに伴奏が入らないようにしてください。"
+
+prep.home5:
+  zh: "<b>多錄幾次：</b>每段可以多錄幾次，交給 Hikari 挑選。也可以錄 5 秒空白的房間聲，方便做降噪。"
+  en: "<b>Multiple takes:</b> record several takes of each part and let Hikari pick. A 5-second recording of the empty room also helps with noise reduction."
+  ja: "<b>複数テイク：</b>各パートを何テイクか録っていただければ、Hikariが選びます。無音の部屋の音を5秒ほど録っておくと、ノイズ除去にも役立ちます。"
+
+faq.title:
+  zh: "常見問題"
+  en: "FAQ"
+  ja: "よくある質問"
+
+faq.q1:
+  zh: "卡拉帶只有 MP3 可以嗎？"
+  en: "Is an MP3 backing track OK?"
+  ja: "カラオケ音源がMP3しかないのですが、大丈夫ですか？"
+
+faq.a1:
+  zh: "可以處理，但 MP3 在壓縮時已經損失了部分音質，混出來的效果會受到限制。建議盡量找 WAV 版本，或向編曲者索取原始檔。"
+  en: "It can be used, but MP3 compression has already lost some audio quality, which limits how good the mix can sound. Try to find a WAV version, or ask the arranger for the original file."
+  ja: "対応はできますが、MP3は圧縮の段階で音質の一部が失われているため、仕上がりに限界が出ます。できるだけWAV版を探すか、編曲者に元データをお願いしてみてください。"
+
+faq.q2:
+  zh: "什麼是「齊頭」？要怎麼輸出？"
+  en: "What does “same start point” mean, and how do I export that way?"
+  ja: "「頭揃え」とは？どうやって書き出せばいいですか？"
+
+faq.a2:
+  zh: "就是所有檔案都從歌曲的第 0 秒開始輸出，即使那一軌前面是空白也一樣。在大部分的錄音軟體裡，選取所有軌道後，把匯出範圍設定成從專案開頭到結尾就可以了。"
+  en: "Every file is exported from 0:00 of the song, even if that track is silent at the start. In most DAWs, select all tracks and set the export range from the start of the project to the end."
+  ja: "すべてのファイルを曲の0秒から書き出すことです。冒頭が無音のトラックも同じです。ほとんどのDAWでは、全トラックを選択して、書き出し範囲をプロジェクトの先頭から最後までに設定すればOKです。"
+
+faq.q3:
+  zh: "可以給已經修好音、加了效果的人聲嗎？"
+  en: "Can I send vocals that are already tuned or have effects?"
+  ja: "ピッチ補正やエフェクト済みのボーカルを送ってもいいですか？"
+
+faq.a3:
+  zh: "僅接受沒有加效果的原始人聲，修音和效果都包含在方案內。如果你已經自己修好音，也可以提供修音後、但沒有加其他效果的版本（請事先與我討論）。"
+  en: "Only raw vocals without effects are accepted; tuning and effects are included in the plans. If you’ve already tuned the vocals yourself, you can send the tuned version without other effects (please check with me first)."
+  ja: "エフェクトのかかっていない素のボーカルのみ受け付けています。ピッチ補正とエフェクトはプランに含まれています。すでにご自身でピッチ補正済みの場合は、補正後でほかのエフェクトをかけていないものでもかまいません（事前にご相談ください）。"
+
+faq.q4:
+  zh: "和聲很多軌，會加價嗎？"
+  en: "Does it cost more if I have many harmony tracks?"
+  ja: "ハモリのトラックが多いと追加料金がかかりますか？"
+
+faq.a4:
+  zh: "單人 Vocal Mix 的人聲數量和分軌都不限（多人請先與 Hikari 討論）。"
+  en: "For a solo singer, Vocal Mix has no limit on the number of vocals or stems. (For more than one singer, please talk with Hikari first.)"
+  ja: "お一人の場合、Vocal Mixはボーカルの数・トラック数とも無制限です（複数人の場合は事前にHikariにご相談ください）。"
+
+faq.q5:
+  zh: "沒有專業的錄音器材也可以委託嗎？"
+  en: "Can I order without professional recording gear?"
+  ja: "本格的な録音機材がなくても依頼できますか？"
+
+faq.a5:
+  zh: "可以，網站上的作品集有不少就是在家錄音完成的。照上面「自己錄音」的建議注意環境和音量，比器材好壞更重要。"
+  en: "Yes. Many works in the portfolio were recorded at home. Following the self-recording tips above for your room and levels matters more than the gear."
+  ja: "できます。作品集にも宅録で仕上げたものがたくさんあります。上の「宅録」のポイントどおりに環境と音量に気をつけるほうが、機材の良し悪しより大切です。"
+
+faq.q6:
+  zh: "翻唱的卡拉帶要去哪裡找？版權怎麼處理？"
+  en: "Where do I get a backing track for a cover, and what about copyright?"
+  ja: "カバー曲のカラオケ音源はどこで手に入れればいいですか？著作権は？"
+
+faq.a6:
+  zh: "請使用有合法授權的伴奏，例如官方釋出的 Off Vocal 版本，或向編曲者購買授權。上傳到各平台時，請遵守該平台和原作者的規範。"
+  en: "Use a properly licensed backing track, such as an official off-vocal version, or buy a license from the arranger. When uploading, follow the rules of each platform and of the original creator."
+  ja: "公式のOff Vocal版や、編曲者からライセンスを購入したものなど、正式に許諾された伴奏をお使いください。各プラットフォームに投稿する際は、そのプラットフォームと原作者の規約に従ってください。"
+
+faq.q7:
+  zh: "混音大概多久可以完成？"
+  en: "How long does a mix take?"
+  ja: "ミックスにはどのくらいかかりますか？"
+
+faq.a7:
+  zh: "一般需要一個月左右，如果有急件請事先告知，會儘量配合。"
+  en: "Usually about a month. If it’s urgent, let me know in advance and I’ll do my best to fit it in."
+  ja: "通常は1か月ほどです。お急ぎの場合は事前にお知らせいただければ、できるかぎり対応します。"
+
+faq.q8:
+  zh: "可以修改幾次？"
+  en: "How many revisions can I ask for?"
+  ja: "修正は何回までできますか？"
+
+faq.a8:
+  zh: "交件後一週內都可以提出修改需求，不限修改次數，超過一週就視為確認結案。"
+  en: "Revisions are unlimited within one week of delivery. After one week, the project is considered final."
+  ja: "納品後1週間以内であれば、回数無制限で修正のご依頼を受け付けます。1週間を過ぎると完了とみなします。"
+
+faq.q9:
+  zh: "混音和母帶後期有什麼不同？"
+  en: "What’s the difference between mixing and mastering?"
+  ja: "ミックスとマスタリングの違いは？"
+
+faq.a9:
+  zh: "混音是把每一軌的音量、音色和空間調整好，融合成一首歌。母帶後期是針對混好的整首歌調整整體的響度和音色，讓它在各種設備和平台上聽起來都一致。網站上的方案都有贈送母帶後期。"
+  en: "Mixing balances the level, tone and space of each track and blends them into one song. Mastering adjusts the overall loudness and tone of the finished mix so it sounds consistent on every device and platform. All plans on this site include free mastering."
+  ja: "ミックスは各トラックの音量・音色・空間を整えて1曲にまとめる作業です。マスタリングは完成したミックス全体の音圧と音色を整え、どの機器やプラットフォームでも同じように聴こえるようにする作業です。このサイトのプランにはすべてマスタリングが無料で付きます。"
+
+faq.q10:
+  zh: "交付的 MMM、MMA、MMO 是什麼？"
+  en: "What are the MMM, MMA and MMO files I receive?"
+  ja: "納品されるMMM、MMA、MMOとは何ですか？"
+
+faq.a10:
+  zh: "<ul><li><b>MMM：</b>完整混音，包含人聲和伴奏。</li><li><b>MMA：</b>只有伴奏，等同於 Off Vocal 或 Instrumental。</li><li><b>MMO：</b>伴奏，包含和聲。</li></ul>"
+  en: "<ul><li><b>MMM:</b> the full mix, with vocals and backing.</li><li><b>MMA:</b> backing only, the same as an off-vocal or instrumental version.</li><li><b>MMO:</b> backing with harmonies.</li></ul>"
+  ja: "<ul><li><b>MMM：</b>ボーカルと伴奏を含むフルミックス。</li><li><b>MMA：</b>伴奏のみ。Off VocalやInstrumentalと同じです。</li><li><b>MMO：</b>ハモリ入りの伴奏。</li></ul>"
+
+faq.q11:
+  zh: "可以指定想要的風格嗎？"
+  en: "Can I ask for a specific style?"
+  ja: "好きなスタイルを指定できますか？"
+
+faq.a11:
+  zh: "可以，請提供參考曲。說明「喜歡參考曲的哪個部分」最有幫助，例如人聲的距離感或殘響的長度。"
+  en: "Yes, please send reference songs. It helps most to say what you like about them, such as how close the vocals feel or how long the reverb is."
+  ja: "できます。参考曲をお送りください。「参考曲のどこが好きか」（ボーカルの距離感、リバーブの長さなど）を教えていただけると一番助かります。"
+
+faq.q12:
+  zh: "檔案要怎麼傳給你？"
+  en: "How do I send you the files?"
+  ja: "ファイルはどうやって送ればいいですか？"
+
+faq.a12:
+  zh: "把所有檔案壓縮成一個 zip，用 Google Drive、Dropbox 等雲端連結分享，並確認連結的權限是「知道連結的人都能下載」。也可以直接上傳到 <a href=\"https://s.disco.ac/illaeprnpruk\" target=\"_blank\" rel=\"noopener\">Hikari 的 DISCO 上傳空間</a>。"
+  en: "Zip all the files into one and share it via a cloud link such as Google Drive or Dropbox, with access set to “Anyone with the link can download”. You can also upload to <a href=\"https://s.disco.ac/illaeprnpruk\" target=\"_blank\" rel=\"noopener\">Hikari’s DISCO upload space</a>."
+  ja: "すべてのファイルを1つのzipにまとめ、Google DriveやDropboxなどのクラウドリンクで共有してください。リンクの権限は「リンクを知っている全員がダウンロード可」に設定してください。<a href=\"https://s.disco.ac/illaeprnpruk\" target=\"_blank\" rel=\"noopener\">HikariのDISCOアップロードスペース</a>に直接アップロードすることもできます。"
 
 contact.35:
   zh: "聽咪方式"
