@@ -255,7 +255,7 @@ contact.01:
 | `youtube` / `spotify` / `disco` / `image` / `media_html` | 擇一 | 卡片上方的媒體。`disco` 是 disco.ac 嵌入網址；`media_html` 給特殊情況直接寫 HTML |
 | `authors` | | 作者名字列表。要連到特定網址可寫 `{name: 名字, url: 網址}` |
 | `roles` | ✓ | 工作項目，寫法見「`roles` 可以識別的寫法」 |
-| `note` | | 卡片下方的描述，可以用 HTML（例如 `<br>` 換行） |
+| `note` | | 卡片下方的描述，可以用 HTML（例如 `<br>` 換行）。提到「強力錄音室」會自動連到 Megaforce 官網（清單在 `tools/build.mjs` 的 `AUTO_LINKS`，`data/i18n.yml` 的文字也適用） |
 | `link` | | 標題的連結。YouTube 作品不用寫，預設連到影片 |
 | `date` | | 手動指定日期（`2025-03-01`，也可以只寫 `2025`）。YouTube、Spotify 會自動抓，不用寫 |
 | `popup` | | 標題點了是否用彈出視窗開（YouTube 預設 `true`，其他預設 `false`） |

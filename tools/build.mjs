@@ -40,6 +40,19 @@ const authors = yaml.load(readFileSync(p('data/authors.yml'), 'utf8')) || {};
 const datesPath = p('data/dates.json');
 const dates = existsSync(datesPath) ? JSON.parse(readFileSync(datesPath, 'utf8')) : {};
 
+// 自動連結：作品說明與 i18n.yml 的文字裡，提到這些名稱時自動加上超連結
+const AUTO_LINKS = {
+	'強力錄音室': 'https://megaforce.audio/',
+};
+const autoLink = (s) => {
+	let out = String(s);
+	for (const [name, url] of Object.entries(AUTO_LINKS)) {
+		if (out.includes(`href="${url}"`)) continue; // 已經手動加過連結
+		out = out.split(name).join(`<a href="${url}" target="_blank" rel="noopener">${name}</a>`);
+	}
+	return out;
+};
+
 const esc = (s) => String(s).replace(/&(?![#\w]+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const attr = (s) => String(s).replace(/&(?![#\w]+;)/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -207,7 +220,7 @@ function card(w) {
 	if (meta.length) L.push(`\t\t<p class="work-meta">${meta.join('')}</p>`);
 	if (w.title && w.note) {
 		L.push(`\t\t<div class="entry-content">`);
-		L.push(`\t\t\t<p class="work-note">${w.note}</p>`);
+		L.push(`\t\t\t<p class="work-note">${autoLink(w.note)}</p>`);
 		L.push(`\t\t</div>`);
 	}
 	L.push(`\t</div>`);
@@ -217,6 +230,7 @@ function card(w) {
 
 // ---------- 多語系：data/i18n.yml → 頁面文字（中文）＋ 切換用的翻譯資料 ----------
 const i18n = yaml.load(readFileSync(p('data/i18n.yml'), 'utf8')) || {};
+for (const v of Object.values(i18n)) if (v && typeof v === 'object') for (const lang of Object.keys(v)) v[lang] = autoLink(v[lang]);
 const LANGS = ['zh', 'en', 'ja'];
 
 // 找到 from 之後與開頭標籤配對的結束標籤位置（會處理同名標籤的巢狀）
