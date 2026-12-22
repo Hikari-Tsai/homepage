@@ -172,6 +172,11 @@
 		}
 
 		/* 作品搜尋框 */
+		.works-stats { display: flex; justify-content: center; gap: 4rem; margin: 1.5rem 0 2rem; }
+		.works-stat { text-align: center; }
+		.works-stat-num { font-variant-numeric: tabular-nums; font-size: 2.75rem; font-weight: 600; line-height: 1.1; color: var(--cnvs-themecolor); }
+		.works-stat-label { margin-top: .25rem; font-size: .95rem; color: #666; letter-spacing: 1px; }
+		@media (max-width: 575.98px) { .works-stats { gap: 2.5rem; } .works-stat-num { font-size: 2.25rem; } }
 		#works-search-wrap {
 			position: relative;
 			width: 260px;
@@ -410,8 +415,9 @@
 			margin-bottom: 4px;
 		}
 		.faq-wrap {
-			max-width: 820px;
+			max-width: 868px; /* 內容 820px + 左右各 24px 內距；#section-contact 外面沒有 .container，窄螢幕時靠這個內距離開邊緣 */
 			margin: 0 auto;
+			padding: 0 24px;
 		}
 		.faqs .toggle-content {
 			color: #555;
@@ -517,6 +523,9 @@
 								</li>
 								<li class="menu-item">
 									<a href="#" class="menu-link" data-href="#section-blog"><div data-i18n="nav.06">Blog</div></a>
+								</li>
+								<li class="menu-item">
+									<a href="#" class="menu-link" data-href="#section-github"><div data-i18n="nav.08">GitHub</div></a>
 								</li>
 								<li class="menu-item">
 									<a href="#" class="menu-link" data-href="#section-contact"><div data-i18n="nav.07">Contact</div></a>
@@ -1027,6 +1036,17 @@
 					<div class="content-wrap">
 						<div class="container">
 							<h2 data-i18n="works.01" class="text-center text-uppercase fw-light ls-3 font-body">Recently Music Works</h2>
+							<!-- 統計數字由 tools/build.mjs 依 data/works.yml 計算（@@stats.xxx@@） -->
+							<div class="works-stats">
+								<div class="works-stat">
+									<div class="works-stat-num" data-count-to="@@stats.artists@@">@@stats.artists@@</div>
+									<div class="works-stat-label" data-i18n="works.stat_artists">合作藝人</div>
+								</div>
+								<div class="works-stat">
+									<div class="works-stat-num" data-count-to="@@stats.songs@@">@@stats.songs@@</div>
+									<div class="works-stat-label" data-i18n="works.stat_songs">歌曲作品</div>
+								</div>
+							</div>
 							<!--<div class="grid-filter-wrap justify-content-center">
 								<div id="works-toggle-bar" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:40px 0;"></div>
 							</div>-->
@@ -1279,7 +1299,7 @@
 				<div id="section-github" class="page-section pt-0">
 
 					<h2 data-i18n="gh.title" class="text-center text-uppercase fw-light ls-3 font-body">Music Tech on GitHub</h2>
-					<p data-i18n="gh.intro" class="text-center text-muted mx-auto mb-0" style="max-width: 640px;">除了混音，我也寫程式做音樂工具。這些是放在 GitHub 上、和音樂相關的開源專案。</p>
+					<p data-i18n="gh.intro" class="text-center text-muted mx-auto mb-0 px-4" style="max-width: 688px;">除了混音，我也寫程式做音樂工具。這些是放在 GitHub 上、和音樂相關的開源專案。</p>
 
 					<div class="section mb-0">
 						<div class="container">
@@ -1855,7 +1875,7 @@
 					</div>
 	
 				</div>
-				<div id="section-zzz" class="page-section pt-0" style="max-width:700px; margin:0 auto; padding: 0 10px;">
+				<div id="section-zzz" class="page-section pt-0" style="max-width:748px; margin:0 auto; padding: 0 24px;">
 					<div class="col">
 						<h4 data-i18n="profile.01">音樂/音訊獎項</h4>
 						<ul class="iconlist iconlist-lg">

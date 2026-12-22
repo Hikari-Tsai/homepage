@@ -53,6 +53,11 @@ const autoLink = (s) => {
 	return out;
 };
 
+// 統計（作品集標題下方的數字）：合作藝人不算自己，也不算「群星」這類泛稱；
+// 同一位藝人有不同寫法時，在 STATS_ALIAS 把別名對到同一個名字
+const STATS_EXCLUDE = new Set(['Hikari', 'Hikari Tsai', '小光', '群星']);
+const STATS_ALIAS = { '艾因莉思': '艾茵莉思Aynlice' };
+
 const esc = (s) => String(s).replace(/&(?![#\w]+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const attr = (s) => String(s).replace(/&(?![#\w]+;)/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -305,10 +310,15 @@ const visible = works.filter(w => !w.hidden)
 	.map((w, i) => ({ w, i, k: sortKey(w) }))
 	.sort((a, b) => (a.k === b.k ? a.i - b.i : a.k < b.k ? 1 : -1))
 	.map(x => x.w);
+// 統計：歌曲數 = 顯示中的作品數；合作藝人 = 這些作品 authors 裡不重複的名字
+const authorName = (a) => (a && typeof a === 'object' ? a.name : String(a)).trim();
+const artistSet = new Set(visible.flatMap(w => (w.authors ?? []).map(authorName))
+	.map(n => STATS_ALIAS[n] ?? n).filter(n => n && !STATS_EXCLUDE.has(n)));
+const stats = { songs: visible.length, artists: artistSet.size };
 const body = visible.flatMap(card).map(l => indent + l).join(nl);
 
 if (checkOnly) {
-	console.log(`資料正確：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏）`);
+	console.log(`資料正確：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），合作藝人 ${stats.artists} 位`);
 	process.exit(0);
 }
 
@@ -318,7 +328,8 @@ const banner = `<!-- 此檔由 tools/build.mjs 自動產生，請勿直接修改
 const html = template
 	.replace(marker[0], body)
 	.replace(i18nMarker[0], i18nMarker[1] + i18nScript)
+	.replace(/@@stats\.(\w+)@@/g, (m, k) => (k in stats ? String(stats[k]) : m))
 	.replace(/^(<!DOCTYPE html>\r?\n)/i, `$1${banner}${nl}`);
 writeFileSync(p('index.html'), html);
 writeFileSync(datesPath, JSON.stringify(Object.fromEntries(Object.entries(dates).sort()), null, 1) + '\n');
-console.log(`已產生 index.html：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏）`);
+console.log(`已產生 index.html：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），合作藝人 ${stats.artists} 位`);

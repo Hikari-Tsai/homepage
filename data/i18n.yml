@@ -27,6 +27,11 @@ nav.06:
   en: "Blog"
   ja: "ブログ"
 
+nav.08:
+  zh: "GitHub"
+  en: "GitHub"
+  ja: "GitHub"
+
 nav.07:
   zh: "Contact"
   en: "Contact"
@@ -186,6 +191,16 @@ works.01:
   zh: "Recently Music Works"
   en: "Recent Music Works"
   ja: "最近の作品"
+
+works.stat_artists:
+  zh: "合作藝人"
+  en: "Artists Worked With"
+  ja: "コラボアーティスト"
+
+works.stat_songs:
+  zh: "歌曲作品"
+  en: "Songs"
+  ja: "楽曲"
 
 works.02:
   zh: "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;作品分類 (ALL)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"

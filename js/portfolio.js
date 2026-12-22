@@ -165,9 +165,14 @@
 	if (window.IntersectionObserver) {
 		var nearBottom = false;
 		var autoTimer = null;
+		// 點選單捲到下面的區塊時，途中會經過這裡；這時不自動載入，免得頁面變長、停錯位置
+		var navScrollUntil = 0;
+		document.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('.one-page-menu a, a[data-scrollto]')) navScrollUntil = Date.now() + 1600;
+		}, true);
 		var autoLoad = function () {
 			clearTimeout(autoTimer);
-			if (!nearBottom || moreBtn.hidden) return;
+			if (!nearBottom || moreBtn.hidden || Date.now() < navScrollUntil) return;
 			loadMore();
 			// 等 Isotope 排版動畫結束，如果按鈕還在視窗附近（卡片不夠高）就再載一批
 			autoTimer = setTimeout(autoLoad, 600);
@@ -191,4 +196,30 @@
 			apply();
 		}
 	})();
+})();
+
+// 作品區上方的統計數字：捲到畫面上時從 0 遞增到目標值（每次重新進入畫面都會再跑一次）
+(function () {
+	var nums = document.querySelectorAll('[data-count-to]');
+	if (!nums.length || !('IntersectionObserver' in window)) return;
+	var DURATION = 2000;
+	var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+	function run(el) {
+		var target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
+		var start = null;
+		cancelAnimationFrame(el._countRaf);
+		(function step(now) {
+			if (start === null) start = now;
+			var t = Math.min((now - start) / DURATION, 1);
+			el.textContent = Math.round(target * easeOut(t));
+			if (t < 1) el._countRaf = requestAnimationFrame(step);
+		})(performance.now());
+	}
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (e) {
+			if (e.isIntersecting) run(e.target);
+			else { cancelAnimationFrame(e.target._countRaf); e.target.textContent = '0'; }
+		});
+	}, { threshold: 0.6 });
+	nums.forEach(function (el) { el.textContent = '0'; io.observe(el); });
 })();
