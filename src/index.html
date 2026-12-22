@@ -338,6 +338,31 @@
 		.work-note.expanded {
 			display: block;
 		}
+		/* 頁首語言標籤 */
+		.hero-langs {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin: 4px 0 14px;
+		}
+		.hero-lang {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 4px 12px;
+			border-radius: 999px;
+			border: 1px solid rgba(255, 255, 255, .45);
+			background: rgba(255, 255, 255, .12);
+			color: #fff;
+			font-size: 13px;
+			line-height: 1.4;
+			backdrop-filter: blur(2px);
+		}
+		.hero-lang-partial {
+			border-style: dashed;
+			background: rgba(255, 255, 255, .06);
+			color: #e6e6e6;
+		}
 		/* 準備檔案的詳細說明與常見問題（<details> 展開／收合） */
 		.prep-summary {
 			padding-left: 1.2em;
@@ -530,6 +555,11 @@
 					<div class="container py-5">
 						<div class="emphasis-title mb-5">
 							<h1 class="text-uppercase fw-bold" style="font-size: 52px; letter-spacing: 10px; word-spacing: 5px; color: #FFF;">Hikari Tsai</h1>
+							<div class="hero-langs">
+								<span class="hero-lang"><i class="bi-check2"></i><span data-i18n="hero.lang1">中文 OK</span></span>
+								<span class="hero-lang"><i class="bi-check2"></i><span data-i18n="hero.lang2">英文 OK</span></span>
+								<span class="hero-lang hero-lang-partial"><i class="bi-stars"></i><span data-i18n="hero.lang3">日文 OK（AI 輔助）</span></span>
+							</div>
 							<span data-i18n="hero.02" class="text-uppercase" style="color: #c5c5c5;letter-spacing:10px; font-size: 18px">Recording, Mixing & ML Engineer </span>
 							<p data-i18n="hero.03" class="lead mt-5" style="max-width: 600px; line-height: 1.8; color: #FFF">
 								Hi, 我是Hikari，一個喜歡獨立音樂人、混音師以及軟體工程師。曾與陳芳語(Kimberly)、隕浮流(Verbal)、林鴻鳴(星光二班)以及黃小玫等多位藝人合作，為音樂串流公司訓練芒果醬、黃明志等藝人的演唱模型。同時也是一個鍵盤手，多次參加墾丁春天吶喊、海洋音樂祭以及公共電視演出，並為國外知名金屬樂團如 graveworm, leaves' eyes, Tarja（Nightwish主唱）開場演出。設計多種獲獎產品。<br>
