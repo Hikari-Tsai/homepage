@@ -31,7 +31,7 @@
 	<!-- Font Imports -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 	<!-- Core Style -->
 	<link rel="stylesheet" href="style.css">
@@ -50,6 +50,18 @@
 	<!-- Fancybox 4 CDN -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.css" />
 	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
+	<style>
+		/* 字體：英文用 Inter（內文）與 Montserrat（標題、選單、按鈕），由 Google Fonts 載入；
+		   中日文不載網頁字型（每種粗細要多 1MB 以上），改用各平台的系統字體，依 <html lang> 切換 */
+		:root {
+			--font-cjk: "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC";
+			--cnvs-body-font: "Inter", var(--font-cjk), sans-serif;
+			--cnvs-primary-font: "Montserrat", var(--font-cjk), sans-serif;
+		}
+		:root:lang(ja) {
+			--font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "Meiryo", "Yu Gothic", "YuGothic";
+		}
+	</style>
 	<style>
 		.aspect-ratio-box {
 			position: relative;
@@ -172,11 +184,19 @@
 		}
 
 		/* 作品搜尋框 */
-		.works-stats { display: flex; justify-content: center; gap: 4rem; margin: 1.5rem 0 2rem; }
-		.works-stat { text-align: center; }
-		.works-stat-num { font-variant-numeric: tabular-nums; font-size: 2.75rem; font-weight: 600; line-height: 1.1; color: var(--cnvs-themecolor); }
-		.works-stat-label { margin-top: .25rem; font-size: .95rem; color: #666; letter-spacing: 1px; }
-		@media (max-width: 575.98px) { .works-stats { gap: 2.5rem; } .works-stat-num { font-size: 2.25rem; } }
+		/* 比例：icon 約等於數字的字級，數字粗體，標籤大寫加字距、和數字拉開距離 */
+		.works-stats { display: flex; justify-content: center; gap: 2rem; margin: 2.5rem 0 3rem; }
+		.works-stat { text-align: center; min-width: 16rem; }
+		.works-stat-icon { display: block; font-size: 3.25rem; line-height: 1; margin-bottom: 1.5rem; color: var(--cnvs-themecolor); }
+		.works-stat-num { font-variant-numeric: tabular-nums; font-size: 3rem; font-weight: 700; line-height: 1; color: var(--cnvs-themecolor); }
+		.works-stat-label { margin-top: 1.75rem; font-size: 1.2rem; color: #444; text-transform: uppercase; letter-spacing: .12em; }
+		@media (max-width: 575.98px) {
+			.works-stats { gap: .5rem; margin: 1.5rem 0 2rem; }
+			.works-stat { min-width: 9.5rem; }
+			.works-stat-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+			.works-stat-num { font-size: 2.5rem; }
+			.works-stat-label { margin-top: 1.1rem; font-size: 1rem; }
+		}
 		#works-search-wrap {
 			position: relative;
 			width: 260px;
@@ -1039,10 +1059,12 @@
 							<!-- 統計數字由 tools/build.mjs 依 data/works.yml 計算（@@stats.xxx@@） -->
 							<div class="works-stats">
 								<div class="works-stat">
+									<i class="works-stat-icon bi-people" aria-hidden="true"></i>
 									<div class="works-stat-num" data-count-to="@@stats.artists@@">@@stats.artists@@</div>
 									<div class="works-stat-label" data-i18n="works.stat_artists">合作藝人</div>
 								</div>
 								<div class="works-stat">
+									<i class="works-stat-icon bi-music-note-beamed" aria-hidden="true"></i>
 									<div class="works-stat-num" data-count-to="@@stats.songs@@">@@stats.songs@@</div>
 									<div class="works-stat-label" data-i18n="works.stat_songs">歌曲作品</div>
 								</div>
