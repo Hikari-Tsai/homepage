@@ -121,7 +121,7 @@ https://themeforest.net/item/canvas-the-multipurpose-html5-template/9228123
 | `Mastering` | `mastering` | Mastering |
 | `Recording` | `recording` | （選單沒有這項） |
 | `Live Recording` | `recording` | （選單沒有這項） |
-| `Producter` | `producter` | （選單沒有這項） |
+| `Producer` | `producer` | （選單沒有這項） |
 | `Piano` | `piano` | （選單沒有這項） |
 | `Rough Mixing` | （不加 class） | （只顯示在卡片上，篩選不到） |
 

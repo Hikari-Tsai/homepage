@@ -18,7 +18,7 @@ const ROLE_FILTER = {
 	'Arrangement': 'arrange', 'Re-Arrangement': 'arrange', 'Composition': 'compose', 'BGM': 'bgm',
 	'SFX': 'sfx', 'Foley': 'foley', 'SynthV Tune': 'synthv-tune', 'MIDI Mockup': 'mockup',
 	'Mastering': 'mastering', 'Recording': 'recording', 'Live Recording': 'recording',
-	'Producter': 'producter', 'Piano': 'piano',
+	'Producer': 'producer', 'Piano': 'piano',
 };
 // 卡片圖片角落的工作項目標籤用的縮寫（沒列在這裡的就顯示完整名稱）
 const ROLE_SHORT = {
@@ -26,7 +26,7 @@ const ROLE_SHORT = {
 	'Vocal Remixing': 'Vocal Remix', 'Full Mixing': 'Full Mix', 'Rough Mixing': 'Rough Mix',
 	'Arrangement': 'Arrange', 'Re-Arrangement': 'Re-Arrange', 'Composition': 'Compose',
 	'SynthV Tune': 'SynthV', 'MIDI Mockup': 'Mockup', 'Mastering': 'Master', 'Recording': 'Rec',
-	'Live Recording': 'Live Rec', 'Producter': 'Producer',
+	'Live Recording': 'Live Rec',
 };
 // 作品的 type 欄位 → 圖片右上角類型標籤的文字（只認得這幾種，寫錯會報錯）
 const TYPE_LABEL = {

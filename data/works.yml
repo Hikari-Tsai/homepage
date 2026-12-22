@@ -15,7 +15,7 @@
   authors: [水縹そまる]
   spotify_height: 152
   roles: [Vocal Recording]
-  note: Recorded at 強力錄音室 with a U87, Urei 1073, BAE 1272 and Avid Pro Tools HD I/O 16x16 Analog Interface
+  note: Recorded at 強力錄音室 with a U87, UREI 1176, BAE 1272 and Avid Pro Tools HD I/O 16x16 Analog Interface
 
 - title: 恋するフォーチュンクッキー
   type: cover
@@ -340,7 +340,7 @@
   link: https://open.spotify.com/album/5d3n6qsnhgm1GV53yLk0Zd?si=mPdPXeiYTwCkRDLCe-jBew
   authors: [宋德鶴]
   roles: [Vocal Recording]
-  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
+  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, TubeTech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
 
 - title: 食虫植物 / 理芽
   type: cover
@@ -571,7 +571,7 @@
   link: https://open.spotify.com/album/2vw9lZRZ6AlBy7i0OyZ2ow?si=mPdPXeiYTwCkRDLCe-jBew
   authors: [宋德鶴]
   roles: [Vocal Recording]
-  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
+  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, TubeTech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
 
 - title: 旦那様とのラブラブ・ラブソング
   type: cover
@@ -614,7 +614,7 @@
   link: https://open.spotify.com/track/4IdPBhbIVOjbYF96uvsmPK?si=4a3495c4b08745df
   authors: [宋德鶴]
   roles: [Vocal Recording]
-  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
+  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, TubeTech CL-1B and Avid Pro Tools HD I/O 16x16 Analog Interface
 
 - title: 三年後的大雪
   type: original
@@ -623,7 +623,7 @@
   link: https://www.kkbox.com/tw/tc/song/8qHs-7a8YrrZNAk7Df
   authors: [宋德鶴]
   roles: [Vocal Recording]
-  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Apogee Symphony
+  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, TubeTech CL-1B and Apogee Symphony
 
 - title: 淵
   type: original
@@ -632,7 +632,7 @@
   link: https://www.kkbox.com/tw/tc/song/8qHs-7a8YrrZNAk7Df
   authors: [宋德鶴]
   roles: [Vocal Recording]
-  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, Tubetech CL-1B and Apogee Symphony
+  note: Recorded at 強力錄音室 with a Telefunken C12, BAE 1272, TubeTech CL-1B and Apogee Symphony
 
 - title: チャイナアドバイス (China Advice)
   type: cover
@@ -750,23 +750,23 @@
   image: images/albums/daisy20.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/193
   authors: [國立臺灣圖書館]
-  roles: [Recording, Producter, BGM]
+  roles: [Recording, Producer, BGM]
 
 - title: 數位有聲圖書館18
   image: images/albums/daisy18.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/134
   authors: [國立臺灣圖書館]
-  roles: [Recording, Producter, BGM]
+  roles: [Recording, Producer, BGM]
 
 - title: 數位有聲圖書館17
   image: images/albums/daisy17.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/98
   authors: [國立臺灣圖書館]
-  roles: [Recording, Producter, BGM]
+  roles: [Recording, Producer, BGM]
 
 - authors:
     - {name: 國立臺灣圖書館, url: https://viis.ntl.edu.tw/exhibition/cp/106}
-  roles: [Recording, Producter, BGM]
+  roles: [Recording, Producer, BGM]
   date: 2020  # 109年
   media_html: |
     <a href="https://viis.ntl.edu.tw/exhibition/cp/106" class="entry-link" target="_blank">
@@ -776,7 +776,7 @@
 
 - authors:
     - {name: 國立臺灣圖書館, url: https://viis.ntl.edu.tw/exhibition/cp/164}
-  roles: [Recording, Producter, BGM]
+  roles: [Recording, Producer, BGM]
   date: 2021  # 110年
   media_html: |
     <a href="https://viis.ntl.edu.tw/exhibition/cp/164" class="entry-link" target="_blank">
@@ -786,7 +786,7 @@
 
 - authors:
     - {name: 國立臺灣圖書館, url: https://viis.ntl.edu.tw/exhibition/cp/188}
-  roles: [Recording, Producter, BGM]
+  roles: [Recording, Producer, BGM]
   date: 2022  # 111年
   media_html: |
     <a href="https://viis.ntl.edu.tw/exhibition/cp/188" class="entry-link" target="_blank">

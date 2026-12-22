@@ -253,7 +253,7 @@ blog.13:
   ja: "動画を見る"
 
 blog.14:
-  zh: "Strems"
+  zh: "Streams"
   en: "Streams"
   ja: "配信"
 
@@ -373,9 +373,9 @@ contact.15:
   ja: "オンラインでファイル送付"
 
 contact.16:
-  zh: "NTD. 5,000<span class=\"badge bg-danger rounded-pill\">最優惠</span>"
-  en: "NTD. 5,000<span class=\"badge bg-danger rounded-pill\">Best value</span>"
-  ja: "NTD. 5,000<span class=\"badge bg-danger rounded-pill\">一番お得</span>"
+  zh: "NTD. 6,000<span class=\"badge bg-danger rounded-pill\">最優惠</span>"
+  en: "NTD. 6,000<span class=\"badge bg-danger rounded-pill\">Best value</span>"
+  ja: "NTD. 6,000<span class=\"badge bg-danger rounded-pill\">一番お得</span>"
 
 contact.18:
   zh: "多軌道分軌混音，通常是原創曲或是重編曲之作品(包含Vocal Edit&Tuning) <span class=\"badge bg-primary rounded-pill\">贈母帶後期</span>"
@@ -758,12 +758,12 @@ contact.39:
   ja: "納品"
 
 contact.40:
-  zh: "<b>[Vocal Mix]</b>交付MMM(混音)檔案，若有和聲則會另外交付MMO(含有和聲的卡拉帶)，並提供MP3, Wavs, AIFF三種格式下載。"
+  zh: "<b>[Vocal Mix]</b>交付MMM(混音)檔案，若有和聲則會另外交付MMO(含有和聲的卡拉帶)，並提供MP3、WAV、AIFF三種格式下載。"
   en: "<b>[Vocal Mix]</b> Delivered as an MMM (full mix) file, plus an MMO (instrumental with backing vocals) if there are harmonies; downloadable as MP3, WAV and AIFF."
   ja: "<b>[Vocal Mix]</b> MMM（ミックス）ファイルを納品します。ハモリがある場合はMMO（ハモリ入りカラオケ）も別途納品し、MP3・WAV・AIFFの3形式でダウンロードできます。"
 
 contact.41:
-  zh: "<b>[Multitracks Full Mix]</b> 交付標準MMM, MMA以及MMO三種檔案，並提供MP3, Wavs, AIFF三種格式下載。"
+  zh: "<b>[Multitracks Full Mix]</b> 交付標準MMM, MMA以及MMO三種檔案，並提供MP3、WAV、AIFF三種格式下載。"
   en: "<b>[Multitracks Full Mix]</b> Delivered as the standard MMM, MMA and MMO files; downloadable as MP3, WAV and AIFF."
   ja: "<b>[Multitracks Full Mix]</b> 標準のMMM・MMA・MMOの3種類を納品し、MP3・WAV・AIFFの3形式でダウンロードできます。"
 
