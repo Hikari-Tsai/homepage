@@ -364,37 +364,37 @@
 			background: rgba(255, 255, 255, .06);
 			color: #e6e6e6;
 		}
-		/* 準備檔案的詳細說明與常見問題（<details> 展開／收合） */
+		/* 準備檔案的詳細說明與常見問題（Canvas toggle 展開／收合） */
 		.prep-summary {
 			padding-left: 1.2em;
 			margin-bottom: 8px;
 		}
-		.prep-details > summary,
-		.faq-item > summary {
-			list-style: none;
-			cursor: pointer;
+		.prep-details {
+			margin-bottom: 0;
 		}
-		.prep-details > summary::-webkit-details-marker,
-		.faq-item > summary::-webkit-details-marker {
-			display: none;
-		}
-		.prep-details > summary::after,
-		.faq-item > summary::after {
-			content: "\F282";
-			font-family: "bootstrap-icons";
-			display: inline-block;
-			transition: transform .2s ease;
-		}
-		.prep-details[open] > summary::after,
-		.faq-item[open] > summary::after {
-			transform: rotate(180deg);
-		}
-		.prep-details > summary {
+		.prep-details > .toggle-header {
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			margin: 0;
 			font-weight: 600;
 			color: var(--cnvs-themecolor, #1abc9c);
+		}
+		.prep-details > .toggle-header .toggle-title {
+			flex: none;
+			padding: 0;
+		}
+		.prep-details > .toggle-header .toggle-icon {
+			padding: 0 0 0 6px;
+		}
+		.prep-details > .toggle-header .toggle-icon i {
+			display: inline-block;
+			transition: transform .3s ease;
+		}
+		.prep-details.toggle-active > .toggle-header .toggle-icon i {
+			transform: rotate(180deg);
+		}
+		.prep-details > .toggle-content {
+			padding: 0;
 		}
 		.prep-details h4 {
 			font-size: 1rem;
@@ -414,26 +414,11 @@
 			max-width: 820px;
 			margin: 0 auto;
 		}
-		.faq-item {
-			border-bottom: 1px solid rgba(0, 0, 0, .1);
-		}
-		.faq-item > summary {
-			position: relative;
-			padding: 14px 32px 14px 0;
-			font-weight: 600;
-		}
-		.faq-item > summary::after {
-			position: absolute;
-			right: 4px;
-			top: 50%;
-			margin-top: -.5em;
-			line-height: 1;
-		}
-		.faq-item .faq-a {
-			padding: 0 32px 16px 0;
+		.faqs .toggle-content {
 			color: #555;
+			padding-left: calc(1rem + .75rem + .5rem);
 		}
-		.faq-item .faq-a ul {
+		.faqs .toggle-content ul {
 			padding-left: 1.2em;
 			margin: 0;
 		}
@@ -3326,52 +3311,57 @@
 								<li data-i18n="prep.sum1"><b>[Vocal Mix]</b> 立體聲卡拉帶＋單聲道人聲分軌（委託 Hikari 錄音則不需提供分軌）</li>
 								<li data-i18n="prep.sum2"><b>[Full Mix]</b> 24-bit／48kHz 齊頭分軌，可接受 Pro Tools Session</li>
 							</ul>
-							<details class="prep-details">
-								<summary data-i18n="prep.more">詳細說明</summary>
-								<h4 data-i18n="prep.h_plan">依方案準備的檔案</h4>
-								<p data-i18n="prep.vocal_title" class="prep-sub"><b>[Vocal Mix]</b> 僅有人聲混音</p>
-								<ul>
-									<li data-i18n="prep.vocal1"><b>卡拉帶：</b>一軌立體聲，請用 WAV 或 AIFF，盡量提供最高音質的版本。</li>
-									<li data-i18n="prep.vocal2"><b>人聲分軌：</b>主唱、和聲、Rap、口白等每一層各自一個單聲道檔案，數量不限。</li>
-									<li data-i18n="prep.vocal3"><b>委託 Hikari 錄音：</b>不用準備人聲分軌，帶著卡拉帶和歌詞來錄音室就好。</li>
-								</ul>
-								<p data-i18n="prep.full_title" class="prep-sub"><b>[Full Mix]</b> 包含樂器分軌的多軌混音</p>
-								<ul>
-									<li data-i18n="prep.full1"><b>分軌：</b>每個樂器和人聲各自輸出一軌，格式 WAV，24-bit／48kHz，依照類型選擇立體聲或單聲道。</li>
-									<li data-i18n="prep.full2"><b>Pro Tools：</b>可以直接提供 Pro Tools Session（請連同 Audio Files 資料夾一起打包）。</li>
-									<li data-i18n="prep.full3"><b>MIDI 音源：</b>請先輸出成音訊再提供，建議同時提供人聲（LV／BV）的 MIDI，方便製作。</li>
-								</ul>
-								<h4 data-i18n="prep.h_format">檔案格式與輸出方式</h4>
-								<ul>
-									<li data-i18n="prep.fmt1"><b>齊頭：</b>所有檔案都要從歌曲的同一個起點（第 0 秒）開始輸出。</li>
-									<li data-i18n="prep.fmt2"><b>格式：</b>24-bit／48kHz。</li>
-									<li data-i18n="prep.fmt3"><b>不要加效果：</b>人聲和樂器請提供「乾」的檔案，不加殘響。如果有喜歡的效果，可以在乾聲之外另外附一份加了效果的版本當 Reference。</li>
-									<li data-i18n="prep.fmt4"><b>音量：</b>不要做 Normalize，也不要破音，峰值大約落在 −6 dBFS 左右最理想。</li>
-									<li data-i18n="prep.fmt5"><b>檔名：</b>請用看得懂的英文標注，例如 <code>Lead Vocal.wav</code>、<code>Backing.wav</code>、<code>EGT.wav</code>。</li>
-								</ul>
-								<h4 data-i18n="prep.h_extra">請一併提供</h4>
-								<ul>
-									<li data-i18n="prep.ext1"><b>基本資訊：</b>歌名、BPM、調性。</li>
-									<li data-i18n="prep.ext2"><b>歌詞：</b>和聲的段落請標註出來。</li>
-									<li data-i18n="prep.ext3"><b>參考曲：</b>1～2 首喜歡的混音風格，可以是 YouTube 或 Spotify 連結。</li>
-									<li data-i18n="prep.ext4"><b>特別需求：</b>例如人聲要很突出、想要偏乾、需要做 Short 版本等。</li>
-									<li data-i18n="prep.ext5"><b>傳檔方式：</b>把所有檔案壓縮成一個 zip，用 Google Drive、Dropbox 等雲端連結分享。</li>
-								</ul>
-								<h4 data-i18n="prep.h_rec">錄音</h4>
-								<p data-i18n="prep.rec_studio" class="prep-sub"><b>[錄音室錄音]</b></p>
-								<ul>
-									<li data-i18n="prep.rec1"><b>地點：</b>汐止強力錄音室，或光華商場附近的私人錄音室，由 Hikari 現場收音。</li>
-									<li data-i18n="prep.rec2"><b>事前準備：</b>請先熟悉歌曲和歌詞，錄音前做好暖聲。可以帶慣用的耳機或飲用水。</li>
-								</ul>
-								<p data-i18n="prep.rec_home" class="prep-sub"><b>[自己錄音／遠端錄音]</b></p>
-								<ul>
-									<li data-i18n="prep.home1"><b>環境：</b>選安靜、回音少的空間，例如衣櫃前、掛滿衣服或窗簾的房間。關掉冷氣、風扇和冰箱這類會發出噪音的電器。</li>
-									<li data-i18n="prep.home2"><b>麥克風：</b>嘴巴和麥克風保持 10～20 公分，加上防噴罩。</li>
-									<li data-i18n="prep.home3"><b>音量：</b>調整輸入增益，讓最大聲的地方大約在 −12～−6 dBFS，寧可小聲一點也不要破音。</li>
-									<li data-i18n="prep.home4"><b>耳機：</b>請戴耳機聽伴奏，避免伴奏聲音被收進麥克風。</li>
-									<li data-i18n="prep.home5"><b>多錄幾次：</b>每段可以多錄幾次，交給 Hikari 挑選。也可以錄 5 秒空白的房間聲，方便做降噪。</li>
-								</ul>
-							</details>
+							<div class="toggle prep-details">
+								<div class="toggle-header">
+									<div class="toggle-title" data-i18n="prep.more">詳細說明</div>
+									<div class="toggle-icon"><i class="bi-chevron-down"></i></div>
+								</div>
+								<div class="toggle-content">
+									<h4 data-i18n="prep.h_plan">依方案準備的檔案</h4>
+									<p data-i18n="prep.vocal_title" class="prep-sub"><b>[Vocal Mix]</b> 僅有人聲混音</p>
+									<ul>
+										<li data-i18n="prep.vocal1"><b>卡拉帶：</b>一軌立體聲，請用 WAV 或 AIFF，盡量提供最高音質的版本。</li>
+										<li data-i18n="prep.vocal2"><b>人聲分軌：</b>主唱、和聲、Rap、口白等每一層各自一個單聲道檔案，數量不限。</li>
+										<li data-i18n="prep.vocal3"><b>委託 Hikari 錄音：</b>不用準備人聲分軌，帶著卡拉帶和歌詞來錄音室就好。</li>
+									</ul>
+									<p data-i18n="prep.full_title" class="prep-sub"><b>[Full Mix]</b> 包含樂器分軌的多軌混音</p>
+									<ul>
+										<li data-i18n="prep.full1"><b>分軌：</b>每個樂器和人聲各自輸出一軌，格式 WAV，24-bit／48kHz，依照類型選擇立體聲或單聲道。</li>
+										<li data-i18n="prep.full2"><b>Pro Tools：</b>可以直接提供 Pro Tools Session（請連同 Audio Files 資料夾一起打包）。</li>
+										<li data-i18n="prep.full3"><b>MIDI 音源：</b>請先輸出成音訊再提供，建議同時提供人聲（LV／BV）的 MIDI，方便製作。</li>
+									</ul>
+									<h4 data-i18n="prep.h_format">檔案格式與輸出方式</h4>
+									<ul>
+										<li data-i18n="prep.fmt1"><b>齊頭：</b>所有檔案都要從歌曲的同一個起點（第 0 秒）開始輸出。</li>
+										<li data-i18n="prep.fmt2"><b>格式：</b>24-bit／48kHz。</li>
+										<li data-i18n="prep.fmt3"><b>不要加效果：</b>人聲和樂器請提供「乾」的檔案，不加殘響。如果有喜歡的效果，可以在乾聲之外另外附一份加了效果的版本當 Reference。</li>
+										<li data-i18n="prep.fmt4"><b>音量：</b>不要做 Normalize，也不要破音，峰值大約落在 −6 dBFS 左右最理想。</li>
+										<li data-i18n="prep.fmt5"><b>檔名：</b>請用看得懂的英文標注，例如 <code>Lead Vocal.wav</code>、<code>Backing.wav</code>、<code>EGT.wav</code>。</li>
+									</ul>
+									<h4 data-i18n="prep.h_extra">請一併提供</h4>
+									<ul>
+										<li data-i18n="prep.ext1"><b>基本資訊：</b>歌名、BPM、調性。</li>
+										<li data-i18n="prep.ext2"><b>歌詞：</b>和聲的段落請標註出來。</li>
+										<li data-i18n="prep.ext3"><b>參考曲：</b>1～2 首喜歡的混音風格，可以是 YouTube 或 Spotify 連結。</li>
+										<li data-i18n="prep.ext4"><b>特別需求：</b>例如人聲要很突出、想要偏乾、需要做 Short 版本等。</li>
+										<li data-i18n="prep.ext5"><b>傳檔方式：</b>把所有檔案壓縮成一個 zip，用 Google Drive、Dropbox 等雲端連結分享。</li>
+									</ul>
+									<h4 data-i18n="prep.h_rec">錄音</h4>
+									<p data-i18n="prep.rec_studio" class="prep-sub"><b>[錄音室錄音]</b></p>
+									<ul>
+										<li data-i18n="prep.rec1"><b>地點：</b>汐止強力錄音室，或光華商場附近的私人錄音室，由 Hikari 現場收音。</li>
+										<li data-i18n="prep.rec2"><b>事前準備：</b>請先熟悉歌曲和歌詞，錄音前做好暖聲。可以帶慣用的耳機或飲用水。</li>
+									</ul>
+									<p data-i18n="prep.rec_home" class="prep-sub"><b>[自己錄音／遠端錄音]</b></p>
+									<ul>
+										<li data-i18n="prep.home1"><b>環境：</b>選安靜、回音少的空間，例如衣櫃前、掛滿衣服或窗簾的房間。關掉冷氣、風扇和冰箱這類會發出噪音的電器。</li>
+										<li data-i18n="prep.home2"><b>麥克風：</b>嘴巴和麥克風保持 10～20 公分，加上防噴罩。</li>
+										<li data-i18n="prep.home3"><b>音量：</b>調整輸入增益，讓最大聲的地方大約在 −12～−6 dBFS，寧可小聲一點也不要破音。</li>
+										<li data-i18n="prep.home4"><b>耳機：</b>請戴耳機聽伴奏，避免伴奏聲音被收進麥克風。</li>
+										<li data-i18n="prep.home5"><b>多錄幾次：</b>每段可以多錄幾次，交給 Hikari 挑選。也可以錄 5 秒空白的房間聲，方便做降噪。</li>
+									</ul>
+								</div>
+							</div>
 						</div>
 					</div>
 	
@@ -3422,56 +3412,128 @@
 					<div class="clear"></div>
 
 					<div id="faq" class="col-12 mt-5">
-						<div class="faq-wrap">
+						<div class="faq-wrap faqs">
 							<h3 data-i18n="faq.title" class="text-transform-none text-larger mb-3">常見問題</h3>
-							<details class="faq-item">
-								<summary data-i18n="faq.q1">卡拉帶只有 MP3 可以嗎？</summary>
-								<div data-i18n="faq.a1" class="faq-a">可以處理，但 MP3 在壓縮時已經損失了部分音質，混出來的效果會受到限制。建議盡量找 WAV 版本，或向編曲者索取原始檔。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q2">什麼是「齊頭」？要怎麼輸出？</summary>
-								<div data-i18n="faq.a2" class="faq-a">就是所有檔案都從歌曲的第 0 秒開始輸出，即使那一軌前面是空白也一樣。在大部分的錄音軟體裡，選取所有軌道後，把匯出範圍設定成從專案開頭到結尾就可以了。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q3">可以給已經修好音、加了效果的人聲嗎？</summary>
-								<div data-i18n="faq.a3" class="faq-a">僅接受沒有加效果的原始人聲，修音和效果都包含在方案內。如果你已經自己修好音，也可以提供修音後、但沒有加其他效果的版本（請事先與我討論）。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q4">和聲很多軌，會加價嗎？</summary>
-								<div data-i18n="faq.a4" class="faq-a">單人 Vocal Mix 的人聲數量和分軌都不限（多人請先與 Hikari 討論）。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q5">沒有專業的錄音器材也可以委託嗎？</summary>
-								<div data-i18n="faq.a5" class="faq-a">可以，網站上的作品集有不少就是在家錄音完成的。照上面「自己錄音」的建議注意環境和音量，比器材好壞更重要。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q6">翻唱的卡拉帶要去哪裡找？版權怎麼處理？</summary>
-								<div data-i18n="faq.a6" class="faq-a">請使用有合法授權的伴奏，例如官方釋出的 Off Vocal 版本，或向編曲者購買授權。上傳到各平台時，請遵守該平台和原作者的規範。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q7">混音大概多久可以完成？</summary>
-								<div data-i18n="faq.a7" class="faq-a">一般需要一個月左右，如果有急件請事先告知，會儘量配合。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q8">可以修改幾次？</summary>
-								<div data-i18n="faq.a8" class="faq-a">交件後一週內都可以提出修改需求，不限修改次數，超過一週就視為確認結案。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q9">混音和母帶後期有什麼不同？</summary>
-								<div data-i18n="faq.a9" class="faq-a">混音是把每一軌的音量、音色和空間調整好，融合成一首歌。母帶後期是針對混好的整首歌調整整體的響度和音色，讓它在各種設備和平台上聽起來都一致。網站上的方案都有贈送母帶後期。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q10">交付的 MMM、MMA、MMO 是什麼？</summary>
-								<div data-i18n="faq.a10" class="faq-a"><ul><li><b>MMM：</b>完整混音，包含人聲和伴奏。</li><li><b>MMA：</b>只有伴奏，等同於 Off Vocal 或 Instrumental。</li><li><b>MMO：</b>伴奏，包含和聲。</li></ul></div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q11">可以指定想要的風格嗎？</summary>
-								<div data-i18n="faq.a11" class="faq-a">可以，請提供參考曲。說明「喜歡參考曲的哪個部分」最有幫助，例如人聲的距離感或殘響的長度。</div>
-							</details>
-							<details class="faq-item">
-								<summary data-i18n="faq.q12">檔案要怎麼傳給你？</summary>
-								<div data-i18n="faq.a12" class="faq-a">把所有檔案壓縮成一個 zip，用 Google Drive、Dropbox 等雲端連結分享，並確認連結的權限是「知道連結的人都能下載」。也可以直接上傳到 <a href="https://s.disco.ac/illaeprnpruk" target="_blank" rel="noopener">Hikari 的 DISCO 上傳空間</a>。</div>
-							</details>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q1">卡拉帶只有 MP3 可以嗎？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a1">可以處理，但 MP3 在壓縮時已經損失了部分音質，混出來的效果會受到限制。建議盡量找 WAV 版本，或向編曲者索取原始檔。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q2">什麼是「齊頭」？要怎麼輸出？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a2">就是所有檔案都從歌曲的第 0 秒開始輸出，即使那一軌前面是空白也一樣。在大部分的錄音軟體裡，選取所有軌道後，把匯出範圍設定成從專案開頭到結尾就可以了。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q3">可以給已經修好音、加了效果的人聲嗎？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a3">僅接受沒有加效果的原始人聲，修音和效果都包含在方案內。如果你已經自己修好音，也可以提供修音後、但沒有加其他效果的版本（請事先與我討論）。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q4">和聲很多軌，會加價嗎？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a4">單人 Vocal Mix 的人聲數量和分軌都不限（多人請先與 Hikari 討論）。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q5">沒有專業的錄音器材也可以委託嗎？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a5">可以，網站上的作品集有不少就是在家錄音完成的。照上面「自己錄音」的建議注意環境和音量，比器材好壞更重要。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q6">翻唱的卡拉帶要去哪裡找？版權怎麼處理？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a6">請使用有合法授權的伴奏，例如官方釋出的 Off Vocal 版本，或向編曲者購買授權。上傳到各平台時，請遵守該平台和原作者的規範。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q7">混音大概多久可以完成？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a7">一般需要一個月左右，如果有急件請事先告知，會儘量配合。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q8">可以修改幾次？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a8">交件後一週內都可以提出修改需求，不限修改次數，超過一週就視為確認結案。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q9">混音和母帶後期有什麼不同？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a9">混音是把每一軌的音量、音色和空間調整好，融合成一首歌。母帶後期是針對混好的整首歌調整整體的響度和音色，讓它在各種設備和平台上聽起來都一致。網站上的方案都有贈送母帶後期。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q10">交付的 MMM、MMA、MMO 是什麼？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a10"><ul><li><b>MMM：</b>完整混音，包含人聲和伴奏。</li><li><b>MMA：</b>只有伴奏，等同於 Off Vocal 或 Instrumental。</li><li><b>MMO：</b>伴奏，包含和聲。</li></ul></div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q11">可以指定想要的風格嗎？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a11">可以，請提供參考曲。說明「喜歡參考曲的哪個部分」最有幫助，例如人聲的距離感或殘響的長度。</div>
+							</div>
+							<div class="toggle faq">
+								<div class="toggle-header">
+									<div class="toggle-icon">
+										<i class="toggle-closed bi-question-circle"></i>
+										<i class="toggle-open bi-question-circle-fill"></i>
+									</div>
+									<div class="toggle-title" data-i18n="faq.q12">檔案要怎麼傳給你？</div>
+								</div>
+								<div class="toggle-content" data-i18n="faq.a12">把所有檔案壓縮成一個 zip，用 Google Drive、Dropbox 等雲端連結分享，並確認連結的權限是「知道連結的人都能下載」。也可以直接上傳到 <a href="https://s.disco.ac/illaeprnpruk" target="_blank" rel="noopener">Hikari 的 DISCO 上傳空間</a>。</div>
+							</div>
 						</div>
 					</div>
 	
