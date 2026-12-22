@@ -327,6 +327,81 @@ blog.25:
   en: "Play Video"
   ja: "動画を見る"
 
+gh.title:
+  zh: "Music Tech on GitHub"
+  en: "Music Tech on GitHub"
+  ja: "GitHubの音楽プロジェクト"
+
+gh.intro:
+  zh: "除了混音，我也寫程式做音樂工具。這些是放在 GitHub 上、和音樂相關的開源專案。"
+  en: "Besides mixing, I write code and build music tools. Here are my music-related projects on GitHub."
+  ja: "ミックスのほかに、音楽ツールの開発もしています。GitHubで公開している音楽関連のプロジェクトです。"
+
+gh.view:
+  zh: "View on GitHub"
+  en: "View on GitHub"
+  ja: "GitHubで見る"
+
+gh.karaoke_battle:
+  zh: "卡拉OK評分與練唱工具，以原生 C++ 和多種 ONNX 模型即時分析音準、分離人聲。"
+  en: "A karaoke scoring and singing-practice app, built on native C++ and ONNX models for pitch tracking and vocal separation."
+  ja: "ネイティブC++と複数のONNXモデルで音程解析とボーカル分離を行う、カラオケ採点・歌練習ツール。"
+
+gh.ktv_charts:
+  zh: "每日更新的 KTV 榜單，用模型偵測曲風與 BPM，可以試聽，也能查詢 ISRC 出版資訊。"
+  en: "Daily KTV charts with model-detected genre and BPM, audio previews and ISRC release lookup."
+  ja: "毎日更新のKTVランキング。モデルでジャンルとBPMを判定し、試聴やISRCによるリリース情報の検索もできます。"
+
+gh.duet_arranger:
+  zh: "用梯度提升樹結合演算法，自動把對唱歌詞分配給每位歌手。"
+  en: "Automatically assigns duet lyrics to each singer, using gradient-boosted trees combined with dynamic programming."
+  ja: "勾配ブースティング木とアルゴリズムを組み合わせ、デュエット曲の歌詞パートを自動で割り振ります。"
+
+gh.music_detection:
+  zh: "在瀏覽器（ONNX）或本機 Python 分析歌曲的 BPM 與調性，並可匯出 MIDI Tempo。"
+  en: "Detects a song’s BPM and key in the browser (ONNX) or locally in Python, with MIDI tempo export."
+  ja: "ブラウザ（ONNX）またはローカルのPythonで曲のBPMとキーを解析し、MIDIテンポも書き出せます。"
+
+gh.trackmate:
+  zh: "Pro Tools 分軌匯入助手：從檔名和聲音辨識樂器，自動命名、分類、上色、偵測 BPM，一次匯入。"
+  en: "A stem import assistant for Pro Tools: recognises each instrument from its name and sound, then names, sorts and colours the tracks, detects the BPM and imports everything."
+  ja: "Pro Tools用のパラデータ取り込みアシスタント。ファイル名と音から楽器を判別し、トラック名・分類・色分け・BPM検出までして一括で取り込みます。"
+
+gh.plugin_analyzer:
+  zh: "量測與分析音訊外掛（VST3／AU／AAX）：頻率響應、THD／IMD、混疊、動態、殘響與 CPU 用量。"
+  en: "Measures and analyses audio plugins (VST3/AU/AAX): frequency response, THD/IMD, aliasing, dynamics, reverb and CPU use."
+  ja: "オーディオプラグイン（VST3／AU／AAX）を測定・解析。周波数特性、THD／IMD、エイリアシング、ダイナミクス、リバーブ、CPU負荷まで。"
+
+gh.ht_76:
+  zh: "用 JUCE 開發的 FET 壓縮器外掛（VST3／AAX），內含 Rev D 與實驗性的 Rev H 模型。"
+  en: "A JUCE FET compressor plugin (VST3/AAX) with Rev D and experimental Rev H models."
+  ja: "JUCEで開発したFETコンプレッサープラグイン（VST3／AAX）。Rev Dと実験的なRev Hモデルを搭載。"
+
+gh.ht_1b:
+  zh: "CL-1B 真空管壓縮器的簡化電路求解器，搭配 PhysicsNeMo 的神經音訊訓練流程。"
+  en: "A reduced circuit solver for the CL-1B tube compressor, with a PhysicsNeMo neural audio training workflow."
+  ja: "CL-1B真空管コンプの簡略化回路ソルバーと、PhysicsNeMoによるニューラルオーディオ学習ワークフロー。"
+
+gh.svs_voicebank_release:
+  zh: "自製歌聲合成（SVS）聲庫的保存庫，所有聲庫都是藝人或經紀單位正式委託訓練。"
+  en: "An archive of the singing voice synthesis (SVS) voicebanks I’ve trained, all officially commissioned by the artists or their agencies."
+  ja: "自作の歌声合成（SVS）音源の保管庫。すべてアーティスト本人または事務所から正式に依頼されたものです。"
+
+gh.diffsinger_autopipe:
+  zh: "端到端的 DiffSinger 自動化流程，從乾聲整理、標註到模型打包，都不需要人工介入。"
+  en: "An end-to-end DiffSinger pipeline, from dry-vocal ETL and labelling to model packaging, with no manual steps."
+  ja: "ドライボーカルの整理・ラベリングからモデルのパッケージングまで、人手を介さないDiffSingerの自動化パイプライン。"
+
+gh.svs_video:
+  zh: "OpenUtau 渲染器，可以離線輸出高品質的歌聲合成影片畫面。"
+  en: "An OpenUtau renderer that outputs high-quality singing-synthesis videos offline."
+  ja: "OpenUtauの画面をオフラインで高品質な動画に書き出すレンダラー。"
+
+gh.semitone:
+  zh: "依照 LΛMPLIGHT 的 Shasavistic 樂理產生和弦進行，支援純律／41edo 播放與 MIDI 匯出。"
+  en: "A chord progression generator based on LΛMPLIGHT’s Shasavistic music theory, with JI/41edo playback and MIDI export."
+  ja: "LΛMPLIGHTのShasavistic音楽理論に基づくコード進行ジェネレーター。純正律／41edoでの再生とMIDI書き出しに対応。"
+
 contact.01:
   zh: "找Hikari混音"
   en: "Work with Hikari"
