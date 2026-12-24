@@ -1,7 +1,20 @@
-# 要自動加入新歌的 YouTube 播放清單。可以貼整個網址或只寫 ID，要同步到好幾個清單就寫好幾行。
-# 只會加入之後新增到 works.yml 的 YouTube 作品，舊歌不處理。沒有填的時候不會同步。
-# 範例：
-#   playlists:
-#     - https://www.youtube.com/playlist?list=PLxxxxxxxxxxxxxxxx  # 我的混音作品
+# 新歌要自動加入的 YouTube 播放清單。要同步到幾個清單就寫幾項。
+# 只處理之後新增到 works.yml、而且已經公開的 YouTube 影片，舊歌不處理。
+#
+#   url     播放清單網址
+#   types   只收這些類型（對應 works.yml 的 type），不寫就全部都收
+#   shared  別人的清單。作品寫 shared_playlist: false 就不會加進這種清單
 
 playlists:
+  # Hikari混音作品集(委託)
+  - url: https://www.youtube.com/playlist?list=PLUD0p5NnO5i4XpeoKvfbR_cWyWKXP3pQG
+
+  # 台灣 Vtuber Cover 華語&港馬歌曲總整理（語風薯薯）
+  - url: https://www.youtube.com/playlist?list=PLg42Bx1jWLfnUmAMCEEwsKE0yNUW5X6Jl
+    types: [cover]
+    shared: true
+
+  # 台灣 Vtuber 原創曲 & 華語 Vtuber 原創歌曲總整理（語風薯薯）
+  - url: https://www.youtube.com/playlist?list=PLg42Bx1jWLfnI28Km1DeZgU54qDnEe36H
+    types: [original]
+    shared: true

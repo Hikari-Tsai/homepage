@@ -16,13 +16,15 @@ const fail = (msg) => { console.error(msg); process.exit(1); };
 const fromEnv = (process.env.YOUTUBE_PLAYLIST_ID ?? '').split(',').map(s => s.trim()).filter(Boolean);
 const listed = fromEnv.length ? fromEnv : yaml.load(readFileSync(join(root, 'data/playlist.yml'), 'utf8'))?.playlists ?? [];
 if (!Array.isArray(listed)) fail('data/playlist.yml 的 playlists 要寫成清單，每行一個，前面加「- 」');
-// 可以貼整個網址，也可以只寫 ID
-const playlistIds = [...new Set(listed.map(v => {
-	const id = String(v).match(/[?&]list=([\w-]+)/)?.[1] ?? String(v).trim();
-	if (!/^[\w-]+$/.test(id)) fail(`看不懂這個播放清單：${v}`);
-	return id;
-}))];
-if (!playlistIds.length) { console.log('data/playlist.yml 還沒有填播放清單，這次不同步。'); process.exit(0); }
+// 每一項可以只寫網址或 ID，也可以寫成 { url, types, shared }
+const playlists = listed.map(v => {
+	const { url, types, shared = false } = v && typeof v === 'object' ? v : { url: v };
+	const id = String(url).match(/[?&]list=([\w-]+)/)?.[1] ?? String(url).trim();
+	if (!url || !/^[\w-]+$/.test(id)) fail(`看不懂這個播放清單：${JSON.stringify(v)}`);
+	if (types !== undefined && !Array.isArray(types)) fail(`types 要寫成清單，例如 types: [cover]（${url}）`);
+	return { id, types, shared };
+});
+if (!playlists.length) { console.log('data/playlist.yml 還沒有填播放清單，這次不同步。'); process.exit(0); }
 
 const config = loadConfig();
 const missing = Object.entries(config).filter(([, v]) => !v).map(([k]) => k);
@@ -37,9 +39,21 @@ const time = (w) => Date.parse(w.date ?? dates[ytId(w)] ?? '') || Infinity;
 const baseline = new Set(JSON.parse(readFileSync(join(root, 'data/playlist-baseline.json'), 'utf8')));
 const videos = new Map();
 for (const w of works.filter(w => !w.hidden && ytId(w) && !baseline.has(ytId(w))).sort((a, b) => (time(a) === time(b) ? 0 : time(a) - time(b))))
-	if (!videos.has(ytId(w))) videos.set(ytId(w), w.title ?? '（無標題）');
+	if (!videos.has(ytId(w))) videos.set(ytId(w), w);
 
 const token = await getAccessToken(config).catch(e => fail(e.message));
+
+// 還沒公開的影片（不公開、私人）先不加，以免提前曝光。公開後下次執行就會加入。
+const ids = [...videos.keys()];
+for (let i = 0; i < ids.length; i += 50) {
+	const { items = [] } = await api(token, 'videos', { part: 'status', id: ids.slice(i, i + 50).join(','), maxResults: 50 }).catch(e => fail(`讀不到影片狀態：${e.message}`));
+	const open = new Set(items.filter(v => v.status.privacyStatus === 'public').map(v => v.id));
+	for (const id of ids.slice(i, i + 50)) if (!open.has(id)) {
+		console.log(`略過還沒公開的影片：${videos.get(id).title}`);
+		videos.delete(id);
+	}
+}
+
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 async function insert(playlistId, videoId) {
@@ -58,13 +72,14 @@ async function insert(playlistId, videoId) {
 }
 
 // 比對一個播放清單並補上缺的歌，回傳是否全部成功
-async function sync(playlistId) {
+async function sync({ id: playlistId, types, shared }) {
 	const [playlist] = (await api(token, 'playlists', { part: 'snippet', id: playlistId })).items ?? [];
 	if (!playlist) throw new Error('找不到這個播放清單');
 	const items = await listAll(token, 'playlistItems', { part: 'contentDetails', playlistId });
 	const existing = new Set(items.map(i => i.contentDetails.videoId));
-	const todo = [...videos].filter(([id]) => !existing.has(id));
-	console.log(`播放清單「${playlist.snippet.title}」（${playlist.snippet.channelTitle}）：啟用後新增的作品有 ${videos.size} 首，需要加入 ${todo.length} 首`);
+	const wanted = [...videos].filter(([, w]) => (!types || types.includes(w.type)) && !(shared && w.shared_playlist === false));
+	const todo = wanted.filter(([id]) => !existing.has(id)).map(([id, w]) => [id, w.title ?? '（無標題）']);
+	console.log(`播放清單「${playlist.snippet.title}」（${playlist.snippet.channelTitle}）：符合的新作品有 ${wanted.length} 首，需要加入 ${todo.length} 首`);
 	for (const [id, title] of todo) console.log(`  ${title}  https://youtu.be/${id}`);
 	if (!apply || !todo.length) return true;
 
@@ -86,9 +101,9 @@ async function sync(playlistId) {
 }
 
 let ok = true;
-for (const id of playlistIds) {
+for (const playlist of playlists) {
 	// 一個清單有問題時，其他清單照常處理
-	try { ok = await sync(id) && ok; } catch (e) { console.error(`播放清單 ${id}：${e.message}`); ok = false; }
+	try { ok = await sync(playlist) && ok; } catch (e) { console.error(`播放清單 ${playlist.id}：${e.message}`); ok = false; }
 }
 if (!apply) console.log('以上只是預覽，沒有加入。確認後加上 --apply 再執行一次。');
 process.exit(ok ? 0 : 1);

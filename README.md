@@ -202,6 +202,9 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 
 - 要同步的清單寫在 `data/playlist.yml`，可以寫好幾個。也可以改用環境變數（GitHub 的 Variable）
   `YOUTUBE_PLAYLIST_ID`，多個用逗號分開，有設就以它為準。
+- 每個清單可以用 `types` 只收特定類型，目前 `cover`、`original` 會分別加進語風薯薯的兩個台灣 VTuber 清單。
+  不是 VTuber 的歌，在 `works.yml` 那首加上 `shared_playlist: false`，就不會加進別人的清單。
+- 影片還沒公開（不公開、私人）時不會加入。公開後要再執行一次才會補上（下次 push `works.yml`，或手動執行）。
 - 只加不刪，已經在清單裡的會略過。Spotify 等其他平台不處理。
 - 啟用前就有的作品記在 `data/playlist-baseline.json`，一律不處理。
 - 先看會加哪些歌：`node tools/sync-playlist.mjs`；真的加入：後面加 `--apply`。
@@ -285,6 +288,7 @@ contact.01:
 |---|---|---|
 | `title` | ✓ | 卡片標題（只寫歌名，不要加【COVER】這類前綴），可以用 HTML |
 | `type` | | 類型標籤：`cover` / `original` / `bgm` / `rearrange` / `synthv`，不寫就不顯示（見「`type`：卡片右上角的類型標籤」） |
+| `shared_playlist` | | 寫 `false` 就不會自動加進別人分享的 YouTube 播放清單（見「新歌自動加入 YouTube 播放清單」） |
 | `youtube` / `spotify` / `disco` / `image` / `media_html` | 擇一 | 卡片上方的媒體。`disco` 是 disco.ac 嵌入網址；`media_html` 給特殊情況直接寫 HTML |
 | `authors` | | 作者名字列表。要連到特定網址可寫 `{name: 名字, url: 網址}` |
 | `roles` | ✓ | 工作項目，寫法見「`roles` 可以識別的寫法」 |

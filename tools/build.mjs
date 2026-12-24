@@ -33,7 +33,7 @@ const TYPE_LABEL = {
 	cover: 'COVER', original: 'ORIGINAL', bgm: 'BGM', rearrange: 'REARRANGE', synthv: 'SynthV',
 };
 const KNOWN_KEYS = new Set(['title', 'youtube', 'spotify', 'spotify_height', 'disco', 'image', 'image_link',
-	'link', 'popup', 'authors', 'roles', 'filters', 'note', 'media_html', 'hidden', 'date', 'type']);
+	'link', 'popup', 'authors', 'roles', 'filters', 'note', 'media_html', 'hidden', 'date', 'type', 'shared_playlist']);
 
 const works = yaml.load(readFileSync(p('data/works.yml'), 'utf8')) || [];
 const authors = yaml.load(readFileSync(p('data/authors.yml'), 'utf8')) || {};
@@ -66,6 +66,8 @@ const problems = [];
 works.forEach((w, i) => {
 	const where = `第 ${i + 1} 筆（${w.title ?? '無標題'}）`;
 	for (const k of Object.keys(w)) if (!KNOWN_KEYS.has(k)) problems.push(`${where}：不認得的欄位「${k}」`);
+	if (w.shared_playlist != null && typeof w.shared_playlist !== 'boolean')
+		problems.push(`${where}：shared_playlist 只能寫 true 或 false`);
 	if (w.type != null && !(w.type in TYPE_LABEL))
 		problems.push(`${where}：type「${w.type}」不認得，可以用 ${Object.keys(TYPE_LABEL).join(' / ')}（或不寫）`);
 	if (/^\s*[【\[]/.test(w.title ?? ''))
