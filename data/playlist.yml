@@ -1,0 +1,7 @@
+# 要自動加入新歌的 YouTube 播放清單。可以貼整個網址或只寫 ID，要同步到好幾個清單就寫好幾行。
+# 只會加入之後新增到 works.yml 的 YouTube 作品，舊歌不處理。沒有填的時候不會同步。
+# 範例：
+#   playlists:
+#     - https://www.youtube.com/playlist?list=PLxxxxxxxxxxxxxxxx  # 我的混音作品
+
+playlists:

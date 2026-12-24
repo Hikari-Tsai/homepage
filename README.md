@@ -16,6 +16,7 @@ https://themeforest.net/item/canvas-the-multipurpose-html5-template/9228123
 |---|---|
 | `data/works.yml` | 每張作品卡片一筆（頁面上依日期由新到舊排列） |
 | `data/authors.yml` | 作者名字 → YouTube 頻道，每位作者只寫一次 |
+| `data/playlist.yml` | 新歌要自動加入的 YouTube 播放清單 |
 | `data/i18n.yml` | 作品集以外所有文字的中文、英文、日文 |
 | `src/index.html` | 頁面其他部分的模板（作品區塊用 `<!-- @works -->` 標記） |
 | `data/dates.json` | YouTube 上傳日、Spotify 發行日的快取（自動產生，不用手改） |
@@ -193,6 +194,30 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 - 抓到的日期存在 `data/dates.json`，之後只會查還沒有日期的作品。
 - 想重新查詢所有 YouTube 日期：到 GitHub repo 的 **Actions → Build and deploy → Run workflow**，
   勾選「重新查詢所有 YouTube 影片的發布日期」後執行。
+
+## 新歌自動加入 YouTube 播放清單
+
+`data/works.yml` 新增 YouTube 作品並 push 後，GitHub Actions 的 **Sync YouTube playlist** 會把它加進
+`data/playlist.yml` 列出的播放清單。和網站部署是分開的，失敗時網站照常更新。
+
+- 要同步的清單寫在 `data/playlist.yml`，可以寫好幾個。也可以改用環境變數（GitHub 的 Variable）
+  `YOUTUBE_PLAYLIST_ID`，多個用逗號分開，有設就以它為準。
+- 只加不刪，已經在清單裡的會略過。Spotify 等其他平台不處理。
+- 啟用前就有的作品記在 `data/playlist-baseline.json`，一律不處理。
+- 先看會加哪些歌：`node tools/sync-playlist.mjs`；真的加入：後面加 `--apply`。
+  GitHub 上也可以到 **Actions → Sync YouTube playlist → Run workflow** 手動執行。
+
+第一次設定：
+
+1. 在 Google Cloud 專案 `homepage-youtube` 的 **Google Auth Platform** 設定同意畫面，
+   發布狀態改成「**實際運作中**」（留在「測試」的話，授權 7 天就會失效）。
+   發布前要在「品牌」頁填首頁網址和隱私權政策網址（`privacy.html`）。
+2. 建立 OAuth 用戶端，類型選「**電腦版應用程式**」，下載 JSON（不要放進這個資料夾）。
+3. 執行 `node tools/youtube-auth.mjs ~/Downloads/下載的檔名.json --github`，在瀏覽器登入並選對頻道。
+   授權會存在這台電腦的 `~/.config/hikari-homepage/youtube.json` 和 GitHub Secrets。
+4. 把畫面上列出的播放清單網址貼到 `data/playlist.yml`，push。
+
+這組授權可以管理整個 YouTube 頻道，不要外流。不用了可以到 <https://myaccount.google.com/permissions> 移除。
 
 ## 卡片外觀（角落標籤）
 

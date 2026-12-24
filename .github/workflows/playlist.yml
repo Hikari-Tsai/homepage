@@ -1,0 +1,43 @@
+# data/works.yml 有更新時：把新的 YouTube 作品加進播放清單（和網站部署分開，失敗不影響網站）
+name: Sync YouTube playlist
+
+on:
+  push:
+    branches: [main]
+    paths: [data/works.yml, data/playlist.yml]
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 真的加入播放清單（不勾選只會列出要加的歌）
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-playlist
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install build tools
+        run: npm ci --prefix tools --ignore-scripts
+
+      - name: Sync playlist
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          # 選用：設了這個 Variable 就會取代 data/playlist.yml
+          YOUTUBE_PLAYLIST_ID: ${{ vars.YOUTUBE_PLAYLIST_ID }}
+        run: node tools/sync-playlist.mjs ${{ github.event_name == 'push' && '--apply' || (inputs.apply && '--apply' || '') }}
