@@ -61,7 +61,7 @@
 
 	var I18N = window.I18N = {
 		lang: 'zh',
-		t: function (key, vars) { return t(key, vars); },
+		t: function (key, vars, lang) { return t(key, vars, lang); },
 		set: function (lang) {
 			if (LANGS.indexOf(lang) === -1 || lang === I18N.lang) return;
 			save(lang);

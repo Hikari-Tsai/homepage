@@ -68,32 +68,32 @@ services.01:
   ja: "ミキシング、レコーディング、作曲――音楽制作のあらゆる場面で、私たちは音楽づくりを心から楽しんでいます。だからこそ、あなたの音楽の目標をもっとスムーズに実現するお手伝いができます。幅広い音楽制作サービスをぜひご覧ください。"
 
 services.02:
-  zh: "Composition"
+  zh: "作曲"
   en: "Composition"
   ja: "作曲"
 
 services.03:
-  zh: "Arrangement"
+  zh: "編曲"
   en: "Arrangement"
   ja: "編曲"
 
 services.04:
-  zh: "Recording"
+  zh: "錄音"
   en: "Recording"
   ja: "レコーディング"
 
 services.05:
-  zh: "Mixing"
+  zh: "混音"
   en: "Mixing"
   ja: "ミキシング"
 
 services.06:
-  zh: "Mastering"
+  zh: "母帶後期"
   en: "Mastering"
   ja: "マスタリング"
 
 services.07:
-  zh: "Development"
+  zh: "程式開發"
   en: "Development"
   ja: "開発"
 

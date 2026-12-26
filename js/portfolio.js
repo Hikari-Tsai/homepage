@@ -38,12 +38,22 @@
 		n.classList.toggle('expanded');
 	});
 
+	// 服務圖示的名稱（混音／Mixing／ミキシング…）也是搜尋關鍵字，會找出整個類別的作品，
+	// 不是比對文字：標籤是英文，而描述裡的「強力錄音室」又會被「錄音」誤中。
+	var serviceLinks = Array.prototype.slice.call(document.querySelectorAll('[data-works-filter]'));
+	var keywords = {}; // 關鍵字 → 分類 selector
+	serviceLinks.forEach(function (a) {
+		var names = window.I18N ? ['zh', 'en', 'ja'].map(function (l) { return I18N.t(a.getAttribute('data-i18n'), null, l); }) : [a.textContent];
+		names.forEach(function (n) { keywords[normalize(n)] = a.getAttribute('data-works-filter'); });
+	});
+
 	function matches(el) {
 		if (state.category !== '*' && !el.matches(state.category)) return false;
 		if (!state.query) return true;
+		if (keywords.hasOwnProperty(state.query)) return el.matches(keywords[state.query]);
 		// 空白分開的每個關鍵字都要符合
 		return state.query.split(' ').every(function (word) {
-			return el._searchText.indexOf(word) !== -1;
+			return el._searchText.indexOf(word) !== -1 || (keywords.hasOwnProperty(word) && el.matches(keywords[word]));
 		});
 	}
 
@@ -126,6 +136,7 @@
 	document.querySelectorAll('#dropdown-filter [data-filter]').forEach(function (a) {
 		a.addEventListener('click', function (e) {
 			e.preventDefault();
+			if (filledBy) fillSearch(null); // 圖示填的關鍵字不要和選單的分類疊在一起
 			setCategory(a.getAttribute('data-filter') || '*', a);
 			// 點選後收起選單
 			var menu = a.closest('.dropdown');
@@ -137,6 +148,7 @@
 	var timer = null;
 	function search(now) {
 		clearTimeout(timer);
+		filledBy = null;
 		if (clearBtn) clearBtn.hidden = input.value === '';
 		var run = function () {
 			var q = normalize(input.value);
@@ -159,17 +171,23 @@
 	});
 	if (clearBtn) clearBtn.addEventListener('click', clearSearch);
 
-	// 服務圖示（作曲、編曲、錄音、混音）：篩選作品，捲動由 Canvas 的 data-scrollto 處理
-	document.querySelectorAll('[data-works-filter]').forEach(function (a) {
+	// 服務圖示（作曲、編曲、錄音、混音）：把名稱填進搜尋框來篩選，捲動由 Canvas 的 data-scrollto 處理
+	var filledBy = null; // 搜尋框目前是哪個圖示填的；使用者自己改過就不算
+	function fillSearch(a) {
+		clearTimeout(timer);
+		filledBy = a;
+		input.value = a ? a.textContent.trim() : '';
+		state.query = normalize(input.value);
+		if (clearBtn) clearBtn.hidden = !a;
+	}
+	serviceLinks.forEach(function (a) {
 		a.addEventListener('click', function (e) {
 			e.preventDefault();
-			clearTimeout(timer);
-			input.value = '';
-			state.query = '';
-			if (clearBtn) clearBtn.hidden = true;
-			setCategory(a.getAttribute('data-works-filter'), a);
+			fillSearch(a);
+			setCategory('*', null);
 		});
 	});
+	document.addEventListener('i18n:change', function () { if (filledBy) fillSearch(filledBy); }); // 換語言時關鍵字跟著換
 
 	function loadMore() {
 		state.limit += PAGE_SIZE;
