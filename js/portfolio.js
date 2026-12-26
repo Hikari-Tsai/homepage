@@ -17,7 +17,7 @@
 		return (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 	}
 	items.forEach(function (el) {
-		var parts = ['.entry-title', '.work-type', '.work-tags', '.work-meta', '.entry-content'].map(function (sel) {
+		var parts = ['.entry-title', '.work-type', '.work-tags', '.work-authors', '.yt-date', '.entry-content'].map(function (sel) {
 			var n = el.querySelector(sel);
 			return n ? n.textContent : '';
 		});

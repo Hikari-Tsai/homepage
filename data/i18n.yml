@@ -1073,6 +1073,11 @@ ui.load_more:
   en: "Load more ({n} remaining)"
   ja: "もっと見る（残り {n} 件）"
 
+ui.views:
+  zh: "YouTube 播放次數"
+  en: "YouTube views"
+  ja: "YouTube 再生回数"
+
 ui.search_label:
   zh: "搜尋作品"
   en: "Search works"

@@ -20,6 +20,7 @@ https://themeforest.net/item/canvas-the-multipurpose-html5-template/9228123
 | `data/i18n.yml` | 作品集以外所有文字的中文、英文、日文 |
 | `src/index.html` | 頁面其他部分的模板（作品區塊用 `<!-- @works -->` 標記） |
 | `data/dates.json` | YouTube 上傳日、Spotify 發行日的快取（自動產生，不用手改） |
+| `data/views.json` | YouTube 播放次數的備份，查詢失敗時才會用到（自動產生，不用手改） |
 | `data/spotify-tracks.json` | Spotify 單曲、專輯和歌單曲目清單的快取（自動產生，不用手改） |
 | `index.html` | **產生出來的結果，不要直接改** |
 
@@ -195,6 +196,15 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 - 抓到的日期存在 `data/dates.json`，之後只會查還沒有日期的作品。
 - 想重新查詢所有 YouTube 日期：到 GitHub repo 的 **Actions → Build and deploy → Run workflow**，
   勾選「重新查詢所有 YouTube 影片的發布日期」後執行。
+
+## YouTube 播放次數
+
+- 影片來自 YouTube（`youtube` 欄位，或 `link` 是 YouTube 影片）的卡片，會在日期旁邊顯示播放次數，不用另外填。
+- 數字在 GitHub Actions 產生頁面時用同一把 `YOUTUBE_API_KEY` 查詢：每次推送，以及每天台灣時間清晨 4 點多自動更新一次。
+  時間寫在 `.github/workflows/deploy.yml` 的 `schedule`。repo 連續 60 天沒有任何更新時，GitHub 會停掉這個排程，
+  到 **Actions → Build and deploy** 重新啟用即可。
+- 影片下架、設為私人或隱藏播放次數時，那張卡片就不顯示。
+- 本機沒有金鑰時，只會補查 `data/views.json` 裡還沒有的影片，所以本機看到的數字可能比網站舊。
 
 ## 新歌自動加入 YouTube 播放清單
 

@@ -107,14 +107,14 @@ async function fetchDate(key) {
 
 // YouTube Data API v3：有設定環境變數 YOUTUBE_API_KEY 時使用（GitHub Actions 由 Secret 提供），
 // 一次最多查 50 部影片。沒有金鑰時（例如本機）退回讀取影片頁面。
-async function fetchYouTubeDates(ids, apiKey) {
+async function fetchVideos(ids, apiKey, part, fields) {
 	const found = {};
 	for (let i = 0; i < ids.length; i += 50) {
-		const params = new URLSearchParams({ part: 'snippet', id: ids.slice(i, i + 50).join(','), fields: 'items(id,snippet/publishedAt)', key: apiKey });
-		const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params}`);
+		const params = new URLSearchParams({ part, id: ids.slice(i, i + 50).join(','), fields: `items(id,${fields})`, key: apiKey });
+		const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?${params}`, { signal: AbortSignal.timeout(15000) });
 		const body = await res.json();
 		if (!res.ok) throw new Error(`YouTube API 回應 ${res.status}：${body?.error?.message ?? '未知錯誤'}`);
-		for (const it of body.items ?? []) found[it.id] = it.snippet.publishedAt;
+		for (const it of body.items ?? []) found[it.id] = it;
 	}
 	return found;
 }
@@ -126,9 +126,9 @@ const apiKey = process.env.YOUTUBE_API_KEY;
 const ytMissing = missing.filter(k => !k.startsWith('spotify:'));
 if (apiKey && ytMissing.length) {
 	try {
-		const found = await fetchYouTubeDates(ytMissing, apiKey);
+		const found = await fetchVideos(ytMissing, apiKey, 'snippet', 'snippet/publishedAt');
 		for (const id of ytMissing) {
-			if (found[id]) { dates[id] = found[id]; console.log(`抓到發布日期（API）${id} ${found[id]}`); }
+			if (found[id]) { dates[id] = found[id].snippet.publishedAt; console.log(`抓到發布日期（API）${id} ${dates[id]}`); }
 			else console.warn(`YouTube API 查不到 ${id}（影片可能已下架或設為私人），這張卡片先不顯示日期`);
 		}
 		missing = missing.filter(k => k.startsWith('spotify:'));
@@ -147,6 +147,43 @@ for (const key of missing) {
 		console.warn(`抓取 ${key} 失敗：${e.message}`);
 	}
 }
+
+// ---------- YouTube 播放次數 ----------
+// 有金鑰時（GitHub Actions）每次都查最新的，查詢失敗就沿用 data/views.json 上次的數字；
+// 沒有金鑰時（本機）只補查還沒有數字的影片。影片下架、設為私人或隱藏播放次數時不顯示
+const viewsPath = p('data/views.json');
+const views = existsSync(viewsPath) ? JSON.parse(readFileSync(viewsPath, 'utf8')) : {};
+async function fetchViewsFromPage(id) {
+	const res = await fetch(`https://www.youtube.com/watch?v=${id}`, {
+		headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en' }, signal: AbortSignal.timeout(15000),
+	});
+	const m = (await res.text()).match(/"viewCount":"(\d+)"/);
+	if (!m) throw new Error('頁面上找不到播放次數');
+	return Number(m[1]);
+}
+async function updateViews() {
+	const ids = [...new Set(works.filter(w => !w.hidden).map(ytId).filter(Boolean))];
+	if (apiKey) {
+		try {
+			const found = await fetchVideos(ids, apiKey, 'statistics', 'statistics/viewCount');
+			for (const id of ids) {
+				const n = found[id]?.statistics?.viewCount;
+				if (n != null) views[id] = Number(n);
+				else { delete views[id]; console.warn(`YouTube API 沒有 ${id} 的播放次數，這張卡片不顯示`); }
+			}
+			console.log(`已更新 ${ids.length} 部 YouTube 影片的播放次數`);
+		} catch (e) {
+			console.warn(`更新播放次數失敗（${e.message}），沿用上次的數字`);
+		}
+		return;
+	}
+	const todo = ids.filter(id => views[id] == null);
+	for (let i = 0; i < todo.length; i += 8) await Promise.all(todo.slice(i, i + 8).map(async (id) => {
+		try { views[id] = await fetchViewsFromPage(id); }
+		catch (e) { console.warn(`查不到 ${id} 的播放次數：${e.message}`); }
+	}));
+}
+if (!checkOnly) await updateViews();
 
 // ---------- 歌曲數：Spotify 嵌入專輯或歌單時算全部曲目，重複的歌只算一次；其他作品都算 1 首 ----------
 // 曲目清單存在 data/spotify-tracks.json，查過就不再查；只有歌單內容會變，每次都重新查，查不到才用上次的
@@ -305,6 +342,8 @@ function card(w) {
 	const meta = [];
 	if (w.authors?.length) meta.push(`<span class="work-authors"><i class="bi-person-circle"></i>${authorHtml(w.authors)}</span>`);
 	if (d) meta.push(`<span class="yt-date"><i class="bi-calendar3"></i><time datetime="${attr(d.iso)}">${esc(d.text)}</time></span>`);
+	const plays = views[ytId(w)];
+	if (plays != null) meta.push(`<span class="yt-views"><i class="bi-play-circle"></i><span class="visually-hidden" data-i18n="ui.views">${i18n['ui.views'].zh}</span>${plays.toLocaleString('en-US')}</span>`);
 	if (meta.length) L.push(`\t\t<p class="work-meta">${meta.join('')}</p>`);
 	if (w.title && w.note) {
 		L.push(`\t\t<div class="entry-content">`);
@@ -430,5 +469,6 @@ const html = template
 	.replace(/^(<!DOCTYPE html>\r?\n)/i, `$1${banner}${nl}`);
 writeFileSync(p('index.html'), html);
 writeFileSync(datesPath, JSON.stringify(Object.fromEntries(Object.entries(dates).sort()), null, 1) + '\n');
+writeFileSync(viewsPath, JSON.stringify(Object.fromEntries(Object.entries(views).sort()), null, 1) + '\n');
 writeFileSync(tracksPath, JSON.stringify(Object.fromEntries(Object.entries(spotifyTracks).sort()), null, 1) + '\n');
 console.log(`已產生 index.html：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），歌曲 ${stats.songs} 首，合作藝人 ${stats.artists} 位`);

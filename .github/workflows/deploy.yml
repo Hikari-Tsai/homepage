@@ -1,9 +1,11 @@
-# push 到 main 時：依 data/works.yml 產生 index.html，再部署到 GitHub Pages
+# push 到 main 時，以及每天一次（更新 YouTube 播放次數）：依 data/works.yml 產生 index.html，再部署到 GitHub Pages
 name: Build and deploy
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 20 * * *' # UTC 時間，等於台灣時間每天 04:17
   workflow_dispatch:
     inputs:
       refresh:
