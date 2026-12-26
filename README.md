@@ -235,7 +235,8 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 
 ## 作品區上方的統計數字
 
-「合作藝人」和「歌曲作品」兩個數字是 `node tools/build.mjs` 產生頁面時從 `data/works.yml` 算的，不用手動改：
+「合作藝人」和「歌曲作品」兩個數字是 `node tools/build.mjs` 產生頁面時從 `data/works.yml` 算的，不用手動改。
+點數字會跳出完整的藝人或歌曲列表，和數字用同一份資料產生：
 
 - 歌曲作品＝沒有 `hidden: true` 的作品加總，依嵌入的內容計算：
   - YouTube、DISCO、Spotify 單曲等：每張卡片算 1 首。
@@ -244,7 +245,9 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
   - 曲目清單查過就記在 `data/spotify-tracks.json`；歌單每次產生頁面都會重新查。
     查不到時沿用上次的清單，從來沒查到過就先算 1 首。
 - 合作藝人＝這些作品 `authors` 裡不重複的名字。自己（Hikari、Hikari Tsai、小光）和「群星」不算，清單在 `tools/build.mjs` 的 `STATS_EXCLUDE`。
-- 同一個人有兩種寫法時，在 `STATS_ALIAS` 把別名對到同一個名字（目前：艾因莉思 → 艾茵莉思Aynlice）。
+- 列表裡藝人的連結來自 `data/authors.yml`，沒有寫的就只顯示名字；順序是最近合作的排前面。
+  括弧裡是歌曲數，算法和歌曲作品一樣；合唱的歌每位都各算一首，所以加起來會比總數多。
+- 同一個人有兩種寫法時，在 `STATS_ALIAS` 把別名對到同一個名字（目前：艾因莉思 → 艾茵莉思Aynlice、RENASCIMENTO文藝復興樂團 → 文藝復興）。
 
 ## 作品區的搜尋與載入更多
 

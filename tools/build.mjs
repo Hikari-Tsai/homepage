@@ -56,7 +56,7 @@ const autoLink = (s) => {
 // 統計（作品集標題下方的數字）：合作藝人不算自己，也不算「群星」這類泛稱；
 // 同一位藝人有不同寫法時，在 STATS_ALIAS 把別名對到同一個名字
 const STATS_EXCLUDE = new Set(['Hikari', 'Hikari Tsai', '小光', '群星']);
-const STATS_ALIAS = { '艾因莉思': '艾茵莉思Aynlice' };
+const STATS_ALIAS = { '艾因莉思': '艾茵莉思Aynlice', 'RENASCIMENTO文藝復興樂團': '文藝復興' };
 
 const esc = (s) => String(s).replace(/&(?![#\w]+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const attr = (s) => String(s).replace(/&(?![#\w]+;)/g, '&amp;').replace(/"/g, '&quot;');
@@ -180,19 +180,43 @@ await Promise.all(embedKeys.filter(k => k.startsWith('playlist/') || !spotifyTra
 		console.warn(`查不到 Spotify ${key} 的曲目（${e.message}），${spotifyTracks[key] ? '沿用上次的清單' : '先算 1 首'}`);
 	}
 }));
-// 同一首歌：Spotify 編號相同，或歌名和歌手都相同（單曲版和專輯版的編號會不一樣）
-function countSongs(list) {
-	let count = list.filter(w => !embedKey(w)).length;
-	const seen = new Set();
-	for (const key of new Set(list.map(embedKey).filter(Boolean))) {
-		const { unlisted, tracks } = spotifyTracks[key] ?? { unlisted: 0, tracks: { [key.split('/')[1]]: key } };
-		count += unlisted;
+const authorName = (a) => (a && typeof a === 'object' ? a.name : String(a)).trim();
+const artistNames = (w) => (w.authors ?? []).map(authorName).map(n => STATS_ALIAS[n] ?? n);
+// 統計數字和彈窗共用的歌曲清單。n 是這一列代表幾首（通常是 1），artists 是這首歌算在哪些藝人名下
+// 同一首歌：Spotify 編號相同，或歌名和歌手都相同（單曲版和專輯版的編號會不一樣），只列第一次出現的
+function listSongs(list) {
+	const songs = [];
+	const seen = new Map();
+	const add = (id, name, song) => {
+		const first = seen.get(id) ?? seen.get(name);
+		if (first) for (const a of song.artists) first.artists.add(a);
+		else songs.push(song);
+		seen.set(id, first ?? song).set(name, first ?? song);
+	};
+	for (const w of list) {
+		const key = embedKey(w);
+		const card = cardAsSong(w);
+		if (!key) { songs.push(card); continue; }
+		const single = key.startsWith('track/');
+		const { unlisted, tracks } = spotifyTracks[key] ?? { unlisted: 0, tracks: null };
+		if (!tracks) { add(key, key, card); continue; }
 		for (const [id, name] of Object.entries(tracks)) {
-			if (!seen.has(id) && !seen.has(name)) count++;
-			seen.add(id).add(name);
+			const cut = name.lastIndexOf(' / ');
+			const by = name.slice(cut + 3);
+			// 歌單裡每首歌手不同，所以除了卡片的 authors，也看 Spotify 上寫的歌手
+			const names = key.startsWith('playlist/') ? by.split(', ').map(n => STATS_ALIAS[n] ?? n) : [];
+			add(id, name, single ? card : { title: name.slice(0, cut), by, url: `https://open.spotify.com/track/${id}`, n: 1, artists: new Set([...card.artists, ...names]) });
 		}
+		// 歌單太長、嵌入頁沒列完的部分：併成一列，連到整張歌單
+		if (unlisted) add(key, key, { ...card, title: `${card.title} (+${unlisted})`, url: `https://open.spotify.com/${key}`, n: unlisted });
 	}
-	return count;
+	return songs;
+}
+function cardAsSong(w) {
+	const text = (html) => String(html ?? '').replace(/<span\b[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
+	const link = [embedKey(w) && `https://open.spotify.com/${embedKey(w)}`, w.link, w.youtube && `https://www.youtube.com/watch?v=${w.youtube}`,
+		(String(w.media_html ?? '').match(/href="(https?:[^"]+)"/) || [])[1]].find(u => u && u !== '#');
+	return { title: text(w.title) || text(w.media_html), by: (w.authors ?? []).map(authorName).join('、'), url: link, n: 1, artists: new Set(artistNames(w)) };
 }
 
 const taipei = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -364,10 +388,25 @@ const visible = works.filter(w => !w.hidden)
 	.sort((a, b) => (a.k === b.k ? a.i - b.i : a.k < b.k ? 1 : -1))
 	.map(x => x.w);
 // 統計：歌曲數 = 顯示中的作品，專輯和歌單算全部曲目，重複的只算一次；合作藝人 = 這些作品 authors 裡不重複的名字
-const authorName = (a) => (a && typeof a === 'object' ? a.name : String(a)).trim();
-const artistSet = new Set(visible.flatMap(w => (w.authors ?? []).map(authorName))
-	.map(n => STATS_ALIAS[n] ?? n).filter(n => n && !STATS_EXCLUDE.has(n)));
-const stats = { songs: countSongs(visible), artists: artistSet.size };
+const artists = new Map(); // 名字 → 連結（沒有就是 null），依最近合作的順序
+for (const a of visible.flatMap(w => w.authors ?? [])) {
+	const name = STATS_ALIAS[authorName(a)] ?? authorName(a);
+	if (name && !STATS_EXCLUDE.has(name) && !artists.get(name)) artists.set(name, authorUrl(name) ?? authorUrl(a));
+}
+const songs = listSongs(visible);
+const songsBy = (name) => songs.reduce((sum, s) => sum + (s.artists.has(name) ? s.n : 0), 0);
+const linked = (text, url) => (url ? `<a href="${attr(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
+let songNo = 1;
+const stats = {
+	songs: songs.reduce((sum, s) => sum + s.n, 0),
+	artists: artists.size,
+	artist_list: [...artists].map(([name, url]) => `<li>${linked(name, url)} <small>(${songsBy(name)})</small></li>`).join(''),
+	song_list: songs.map((s) => {
+		const li = `<li value="${songNo}">${linked(s.title, s.url)}${s.by ? `<span>${esc(s.by)}</span>` : ''}</li>`;
+		songNo += s.n;
+		return li;
+	}).join(''),
+};
 const body = visible.flatMap(card).map(l => indent + l).join(nl);
 
 if (checkOnly) {
