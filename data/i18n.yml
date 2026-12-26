@@ -93,9 +93,9 @@ services.06:
   ja: "マスタリング"
 
 services.07:
-  zh: "Distribution"
-  en: "Distribution"
-  ja: "配信・リリース"
+  zh: "Development"
+  en: "Development"
+  ja: "開発"
 
 services.08:
   zh: "Like Our Services? Get an"

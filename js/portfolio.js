@@ -10,7 +10,7 @@
 	if (!grid || !input || !moreBtn) return;
 
 	var items = Array.prototype.slice.call(grid.querySelectorAll(':scope > .entry'));
-	var state = { category: '*', categoryLabel: '', query: '', limit: PAGE_SIZE, rest: 0 };
+	var state = { category: '*', categoryFrom: null, query: '', limit: PAGE_SIZE, rest: 0 };
 
 	// 搜尋範圍：標題、類型、作者、工作項目（縮寫和完整名稱）、日期、描述
 	function normalize(s) {
@@ -109,20 +109,24 @@
 	var filterBtn = document.getElementById('grid-filter-btn');
 	function updateTexts() {
 		moreBtn.textContent = t('ui.load_more', { n: state.rest }, '載入更多（還有 ' + state.rest + ' 件）');
-		// 選了分類時按鈕顯示分類名稱（英文）；All 時顯示各語言的「作品分類 (ALL)」
-		if (filterBtn && state.category !== '*') filterBtn.textContent = state.categoryLabel;
+		// 選了分類時按鈕顯示點選的那個項目的文字；All 時顯示各語言的「作品分類 (ALL)」
+		if (filterBtn && state.category !== '*') filterBtn.textContent = state.categoryFrom.textContent.trim();
 		else if (filterBtn && window.I18N) filterBtn.innerHTML = I18N.t('works.02');
 	}
 	document.addEventListener('i18n:change', updateTexts);
+
+	function setCategory(selector, from) {
+		state.category = selector;
+		state.categoryFrom = from;
+		state.limit = PAGE_SIZE;
+		apply();
+	}
 
 	// 分類選單（取代 Canvas 原本的綁定，才能和搜尋、載入更多一起運作）
 	document.querySelectorAll('#dropdown-filter [data-filter]').forEach(function (a) {
 		a.addEventListener('click', function (e) {
 			e.preventDefault();
-			state.category = a.getAttribute('data-filter') || '*';
-			state.categoryLabel = a.textContent.trim();
-			state.limit = PAGE_SIZE;
-			apply();
+			setCategory(a.getAttribute('data-filter') || '*', a);
 			// 點選後收起選單
 			var menu = a.closest('.dropdown');
 			if (menu) menu.querySelectorAll('.show').forEach(function (n) { n.classList.remove('show'); });
@@ -154,6 +158,18 @@
 		if (e.key === 'Escape' && input.value) { e.preventDefault(); clearSearch(); }
 	});
 	if (clearBtn) clearBtn.addEventListener('click', clearSearch);
+
+	// 服務圖示（作曲、編曲、錄音、混音）：篩選作品，捲動由 Canvas 的 data-scrollto 處理
+	document.querySelectorAll('[data-works-filter]').forEach(function (a) {
+		a.addEventListener('click', function (e) {
+			e.preventDefault();
+			clearTimeout(timer);
+			input.value = '';
+			state.query = '';
+			if (clearBtn) clearBtn.hidden = true;
+			setCategory(a.getAttribute('data-works-filter'), a);
+		});
+	});
 
 	function loadMore() {
 		state.limit += PAGE_SIZE;
@@ -223,3 +239,11 @@
 	}, { threshold: 0.6 });
 	nums.forEach(function (el) { el.textContent = '0'; io.observe(el); });
 })();
+
+// data-open-toggle：捲到某一題常見問題時，順便把它展開（已經展開就不動）
+document.querySelectorAll('a[data-open-toggle]').forEach(function (a) {
+	a.addEventListener('click', function () {
+		var item = document.querySelector(a.getAttribute('data-scrollto'));
+		if (item && !item.classList.contains('toggle-active')) item.querySelector('.toggle-header').click();
+	});
+});

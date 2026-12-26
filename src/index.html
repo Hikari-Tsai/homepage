@@ -195,6 +195,18 @@
 		.stat-dialog { width: 100%; }
 		.stat-dialog h3 { margin-bottom: 1rem; padding-right: 2rem; }
 		.stat-dialog h3 small { margin-left: .35rem; font-weight: 700; color: var(--cnvs-themecolor); }
+		/* 客戶評語：高度固定為最長的一則（data-smooth-height="false"），輪播時下面的內容才不會跟著跳；較短的垂直置中 */
+		.testimonial-full .slider-wrap { display: flex; align-items: center; }
+		.testimonial-full .slider-wrap > .slide { flex-shrink: 0; }
+		/* 六個服務圖示：整格都可以點，標題下的小箭頭表示會往下捲 */
+		.service-link { position: relative; }
+		.service-link .feature-box, .service-link .fbox-content { position: static; }
+		.service-link h3 a { color: inherit; }
+		.service-link h3::after { content: "\F282"; font-family: bootstrap-icons; display: block; font-size: .7em; line-height: 1; margin-top: .6em; opacity: .5; transition: transform .2s ease, opacity .2s ease; }
+		.service-link .fbox-icon i { transition: transform .2s ease; }
+		.service-link:hover h3, .service-link:focus-within h3 { color: var(--cnvs-themecolor); }
+		.service-link:hover h3::after, .service-link:focus-within h3::after { transform: translateY(3px); opacity: 1; }
+		.service-link:hover .fbox-icon i { transform: translateY(-4px); }
 		.stat-list { max-height: 65vh; margin: 0; overflow-y: auto; overscroll-behavior: contain; }
 		.stat-list a { color: inherit; border-bottom: 1px solid #bbb; }
 		.stat-list a:hover { color: var(--cnvs-themecolor); border-bottom-color: currentColor; }
@@ -917,63 +929,63 @@
 						<div class="col-lg-4 d-none d-md-block" style="background: url('images/services/main-bg3.jpg') center center no-repeat; background-size: cover;"></div>
 						<div class="col-lg-8">
 							<div class="row align-items-stretch grid-border">
-								<div class="col-lg-4 col-md-6 col-padding">
+								<div class="col-lg-4 col-md-6 col-padding service-link">
 									<div class="feature-box fbox-center fbox-dark fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-et-lightbulb op-gradient-icon"></i></a>
+											<i class="icon-et-lightbulb op-gradient-icon"></i>
 										</div>
 										<div class="fbox-content fbox-content-sm">
-											<h3 data-i18n="services.02">Composition</h3>
+											<h3><a data-i18n="services.02" href="#works-filter" data-scrollto="#works-filter" data-easing="easeInOutExpo" data-speed="1250" data-offset="90" data-works-filter=".compose" class="stretched-link">Composition</a></h3>
 										</div>
 									</div>
 								</div>
-								<div class="col-lg-4 col-md-6 col-padding">
+								<div class="col-lg-4 col-md-6 col-padding service-link">
 									<div class="feature-box fbox-center fbox-dark fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-et-pencil op-gradient-icon"></i></a>
+											<i class="icon-et-pencil op-gradient-icon"></i>
 										</div>
 										<div class="fbox-content fbox-content-sm">
-											<h3 data-i18n="services.03">Arrangement</h3>
+											<h3><a data-i18n="services.03" href="#works-filter" data-scrollto="#works-filter" data-easing="easeInOutExpo" data-speed="1250" data-offset="90" data-works-filter=".arrange" class="stretched-link">Arrangement</a></h3>
 										</div>
 									</div>
 								</div>
-								<div class="col-lg-4 col-md-6 col-padding">
+								<div class="col-lg-4 col-md-6 col-padding service-link">
 									<div class="feature-box fbox-center fbox-dark fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-et-mic op-gradient-icon"></i></a>
+											<i class="icon-et-mic op-gradient-icon"></i>
 										</div>
 										<div class="fbox-content fbox-content-sm">
-											<h3 data-i18n="services.04">Recording</h3>
+											<h3><a data-i18n="services.04" href="#works-filter" data-scrollto="#works-filter" data-easing="easeInOutExpo" data-speed="1250" data-offset="90" data-works-filter=".vocal-recording, .vocal-recording-remote, .recording" class="stretched-link">Recording</a></h3>
 										</div>
 									</div>
 								</div>
-								<div class="col-lg-4 col-md-6 col-padding">
+								<div class="col-lg-4 col-md-6 col-padding service-link">
 									<div class="feature-box fbox-center fbox-dark fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-et-adjustments op-gradient-icon"></i></a>
+											<i class="icon-et-adjustments op-gradient-icon"></i>
 										</div>
 										<div class="fbox-content fbox-content-sm">
-											<h3 data-i18n="services.05">Mixing</h3>
+											<h3><a data-i18n="services.05" href="#works-filter" data-scrollto="#works-filter" data-easing="easeInOutExpo" data-speed="1250" data-offset="90" data-works-filter=".vocal-mixing, .full-mixing" class="stretched-link">Mixing</a></h3>
 										</div>
 									</div>
 								</div>
-								<div class="col-lg-4 col-md-6 col-padding">
+								<div class="col-lg-4 col-md-6 col-padding service-link">
 									<div class="feature-box fbox-center fbox-dark fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-et-genius op-gradient-icon"></i></a>
+											<i class="icon-et-genius op-gradient-icon"></i>
 										</div>
 										<div class="fbox-content fbox-content-sm">
-											<h3 data-i18n="services.06">Mastering</h3>
+											<h3><a data-i18n="services.06" href="#faq-mastering" data-scrollto="#faq-mastering" data-easing="easeInOutExpo" data-speed="1250" data-offset="110" data-open-toggle class="stretched-link">Mastering</a></h3>
 										</div>
 									</div>
 								</div>
-								<div class="col-lg-4 col-md-6 col-padding">
+								<div class="col-lg-4 col-md-6 col-padding service-link">
 									<div class="feature-box fbox-center fbox-dark fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-et-hotairballoon op-gradient-icon"></i></a>
+											<i class="icon-et-laptop op-gradient-icon"></i>
 										</div>
 										<div class="fbox-content fbox-content-sm">
-											<h3 data-i18n="services.07">Distribution</h3>
+											<h3><a data-i18n="services.07" href="#section-github" data-scrollto="#section-github" data-easing="easeInOutExpo" data-speed="1250" data-offset="70" class="stretched-link">Development</a></h3>
 										</div>
 									</div>
 								</div>
@@ -995,7 +1007,7 @@
 
 							<div class="row justify-content-end">
 								<div class="col-md-7">
-									<div class="fslider testimonial testimonial-full text-center bg-transparent border-0 shadow-none p-0" data-arrows="false">
+									<div class="fslider testimonial testimonial-full text-center bg-transparent border-0 shadow-none p-0" data-arrows="false" data-smooth-height="false">
 										<div class="flexslider">
 											<div class="slider-wrap">
 												<div class="slide">
@@ -1093,7 +1105,7 @@
 							<!--<div class="grid-filter-wrap justify-content-center">
 								<div id="works-toggle-bar" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:40px 0;"></div>
 							</div>-->
-							<div class="grid-filter-wrap justify-content-center flex-wrap gap-3 mb-3">
+							<div id="works-filter" class="grid-filter-wrap justify-content-center flex-wrap gap-3 mb-3">
 								<div id="works-search-wrap">
 									<i class="bi-search"></i>
 									<input data-i18n-placeholder="works.search_placeholder" data-i18n-aria-label="ui.search_label" id="works-search" type="search" class="form-control" placeholder="搜尋歌名、作者、器材…" aria-label="搜尋作品" autocomplete="off">
@@ -1353,7 +1365,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/karaoke-battle" target="_blank" rel="noopener">
-												<img src="one-page/images/github/karaoke-battle.jpg" alt="karaoke-battle" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/karaoke-battle.jpg" alt="karaoke-battle" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1374,7 +1386,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/ktv-charts" target="_blank" rel="noopener">
-												<img src="one-page/images/github/ktv-charts.jpg" alt="ktv-charts" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/ktv-charts.jpg" alt="ktv-charts" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1395,7 +1407,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/duet-arranger" target="_blank" rel="noopener">
-												<img src="one-page/images/github/duet-arranger.jpg" alt="duet-arranger" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/duet-arranger.jpg" alt="duet-arranger" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1416,7 +1428,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/music-detection" target="_blank" rel="noopener">
-												<img src="one-page/images/github/music-detection.jpg" alt="music-detection" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/music-detection.jpg" alt="music-detection" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1437,7 +1449,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/TrackMate" target="_blank" rel="noopener">
-												<img src="one-page/images/github/TrackMate.jpg" alt="TrackMate" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/TrackMate.jpg" alt="TrackMate" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1458,7 +1470,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/plugin-analyzer" target="_blank" rel="noopener">
-												<img src="one-page/images/github/plugin-analyzer.jpg" alt="plugin-analyzer" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/plugin-analyzer.jpg" alt="plugin-analyzer" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1479,7 +1491,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/HT-76" target="_blank" rel="noopener">
-												<img src="one-page/images/github/HT-76.jpg" alt="HT-76" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/HT-76.jpg" alt="HT-76" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1500,7 +1512,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/HT-1B" target="_blank" rel="noopener">
-												<img src="one-page/images/github/HT-1B.jpg" alt="HT-1B" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/HT-1B.jpg" alt="HT-1B" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1521,7 +1533,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/svs-voicebank-release" target="_blank" rel="noopener">
-												<img src="one-page/images/github/svs-voicebank-release.jpg" alt="svs-voicebank-release" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/svs-voicebank-release.jpg" alt="svs-voicebank-release" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1542,7 +1554,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/diffsinger-autopipe" target="_blank" rel="noopener">
-												<img src="one-page/images/github/diffsinger-autopipe.jpg" alt="diffsinger-autopipe" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/diffsinger-autopipe.jpg" alt="diffsinger-autopipe" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1563,7 +1575,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/svs-video" target="_blank" rel="noopener">
-												<img src="one-page/images/github/svs-video.jpg" alt="svs-video" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/svs-video.jpg" alt="svs-video" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1584,7 +1596,7 @@
 									<div class="entry col-lg-4 col-md-6">
 										<div class="grid-inner shadow-sm card rounded-5">
 											<a href="https://github.com/Hikari-Tsai/Semitone" target="_blank" rel="noopener">
-												<img src="one-page/images/github/Semitone.jpg" alt="Semitone" class="card-img-top" loading="lazy">
+												<img src="one-page/images/github/Semitone.jpg" alt="Semitone" class="card-img-top" width="1000" height="500" style="height: auto;" loading="lazy">
 											</a>
 											<div class="p-4">
 												<div class="entry-title">
@@ -1875,7 +1887,7 @@
 								</div>
 								<div class="toggle-content" data-i18n="faq.a8">交件後一週內都可以提出修改需求，不限修改次數，超過一週就視為確認結案。</div>
 							</div>
-							<div class="toggle faq">
+							<div id="faq-mastering" class="toggle faq">
 								<div class="toggle-header">
 									<div class="toggle-icon">
 										<i class="toggle-closed bi-question-circle"></i>
