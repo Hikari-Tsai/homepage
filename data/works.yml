@@ -763,24 +763,28 @@
 - title: 數位有聲圖書館20
   image: images/albums/daisy20-books.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/193
+  songs: 25  # 書單上的有聲書數量
   authors: [國立臺灣圖書館]
   roles: [Recording, Producer, BGM]
 
 - title: 數位有聲圖書館18
   image: images/albums/daisy18-books.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/134
+  songs: 38  # 書單上的有聲書數量
   authors: [國立臺灣圖書館]
   roles: [Recording, Producer, BGM]
 
 - title: 數位有聲圖書館17
   image: images/albums/daisy17-books.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/98
+  songs: 40  # 書單上的有聲書數量
   authors: [國立臺灣圖書館]
   roles: [Recording, Producer, BGM]
 
 - title: 109年繪本口述影像有聲書
   image: images/albums/picturebook-109.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/106
+  songs: 10  # 書單上的有聲書數量
   authors:
     - {name: 國立臺灣圖書館, url: https://viis.ntl.edu.tw/exhibition/cp/106}
   roles: [Recording, Producer, BGM]
@@ -789,6 +793,7 @@
 - title: 110年繪本口述影像有聲書
   image: images/albums/picturebook-110.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/164
+  songs: 20  # 書單上的有聲書數量
   authors:
     - {name: 國立臺灣圖書館, url: https://viis.ntl.edu.tw/exhibition/cp/164}
   roles: [Recording, Producer, BGM]
@@ -797,6 +802,7 @@
 - title: 111年繪本口述影像有聲書
   image: images/albums/picturebook-111.jpg
   link: https://viis.ntl.edu.tw/exhibition/cp/188
+  songs: 20  # 書單上的有聲書數量
   authors:
     - {name: 國立臺灣圖書館, url: https://viis.ntl.edu.tw/exhibition/cp/188}
   roles: [Recording, Producer, BGM]

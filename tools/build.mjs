@@ -33,7 +33,7 @@ const TYPE_LABEL = {
 	cover: 'COVER', original: 'ORIGINAL', bgm: 'BGM', rearrange: 'REARRANGE', synthv: 'SynthV',
 };
 const KNOWN_KEYS = new Set(['title', 'youtube', 'spotify', 'spotify_height', 'disco', 'image', 'image_link',
-	'link', 'popup', 'authors', 'roles', 'filters', 'note', 'media_html', 'hidden', 'date', 'type', 'shared_playlist']);
+	'link', 'popup', 'authors', 'roles', 'filters', 'note', 'media_html', 'hidden', 'date', 'type', 'shared_playlist', 'songs']);
 
 const works = yaml.load(readFileSync(p('data/works.yml'), 'utf8')) || [];
 const authors = yaml.load(readFileSync(p('data/authors.yml'), 'utf8')) || {};
@@ -68,6 +68,10 @@ works.forEach((w, i) => {
 	for (const k of Object.keys(w)) if (!KNOWN_KEYS.has(k)) problems.push(`${where}：不認得的欄位「${k}」`);
 	if (w.shared_playlist != null && typeof w.shared_playlist !== 'boolean')
 		problems.push(`${where}：shared_playlist 只能寫 true 或 false`);
+	if (w.songs != null && !(Number.isInteger(w.songs) && w.songs > 0))
+		problems.push(`${where}：songs 要寫 1 以上的整數`);
+	if (w.songs != null && w.spotify && !w.youtube)
+		problems.push(`${where}：Spotify 的曲目數會自動計算，不用寫 songs`);
 	if (w.type != null && !(w.type in TYPE_LABEL))
 		problems.push(`${where}：type「${w.type}」不認得，可以用 ${Object.keys(TYPE_LABEL).join(' / ')}（或不寫）`);
 	if (/^\s*[【\[]/.test(w.title ?? ''))
@@ -216,7 +220,9 @@ function cardAsSong(w) {
 	const text = (html) => String(html ?? '').replace(/<span\b[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
 	const link = [embedKey(w) && `https://open.spotify.com/${embedKey(w)}`, w.link, w.youtube && `https://www.youtube.com/watch?v=${w.youtube}`,
 		(String(w.media_html ?? '').match(/href="(https?:[^"]+)"/) || [])[1]].find(u => u && u !== '#');
-	return { title: text(w.title) || text(w.media_html), by: (w.authors ?? []).map(authorName).join('、'), url: link, n: 1, artists: new Set(artistNames(w)) };
+	const title = text(w.title) || text(w.media_html);
+	const n = w.songs ?? 1; // 合輯：works.yml 的 songs 欄位
+	return { title: n > 1 ? `${title} (${n})` : title, by: (w.authors ?? []).map(authorName).join('、'), url: link, n, artists: new Set(artistNames(w)) };
 }
 
 const taipei = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' });

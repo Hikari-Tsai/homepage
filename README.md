@@ -240,6 +240,7 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 
 - 歌曲作品＝沒有 `hidden: true` 的作品加總，依嵌入的內容計算：
   - YouTube、DISCO、Spotify 單曲等：每張卡片算 1 首。
+  - 一張卡片是合輯、程式又查不到數量時（例如圖書館的有聲書），在作品加 `songs: 數量`。列表裡會合併成一列，標題後面用括弧寫數量。
   - Spotify 專輯、歌單：算裡面的全部曲目。
   - Spotify 上重複的歌只算一次：編號相同，或歌名和歌手都相同。版本不同（例如「清純版」和「鴨肉版」）歌名不一樣，會分開算。
   - 曲目清單查過就記在 `data/spotify-tracks.json`；歌單每次產生頁面都會重新查。
@@ -298,6 +299,7 @@ contact.01:
 | `title` | ✓ | 卡片標題（只寫歌名，不要加【COVER】這類前綴），可以用 HTML |
 | `type` | | 類型標籤：`cover` / `original` / `bgm` / `rearrange` / `synthv`，不寫就不顯示（見「`type`：卡片右上角的類型標籤」） |
 | `shared_playlist` | | 寫 `false` 就不會自動加進別人分享的 YouTube 播放清單（見「新歌自動加入 YouTube 播放清單」） |
+| `songs` | | 這張卡片算幾首（合輯用），不寫就是 1。Spotify 專輯和歌單會自動算，不用寫 |
 | `youtube` / `spotify` / `disco` / `image` / `media_html` | 擇一 | 卡片上方的媒體。`disco` 是 disco.ac 嵌入網址；`media_html` 給特殊情況直接寫 HTML |
 | `authors` | | 作者名字列表。要連到特定網址可寫 `{name: 名字, url: 網址}` |
 | `roles` | ✓ | 工作項目，寫法見「`roles` 可以識別的寫法」 |
