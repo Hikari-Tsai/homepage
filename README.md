@@ -20,6 +20,7 @@ https://themeforest.net/item/canvas-the-multipurpose-html5-template/9228123
 | `data/i18n.yml` | 作品集以外所有文字的中文、英文、日文 |
 | `src/index.html` | 頁面其他部分的模板（作品區塊用 `<!-- @works -->` 標記） |
 | `data/dates.json` | YouTube 上傳日、Spotify 發行日的快取（自動產生，不用手改） |
+| `data/spotify-tracks.json` | Spotify 單曲、專輯和歌單曲目清單的快取（自動產生，不用手改） |
 | `index.html` | **產生出來的結果，不要直接改** |
 
 ## 手動追加一首作品
@@ -236,7 +237,12 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 
 「合作藝人」和「歌曲作品」兩個數字是 `node tools/build.mjs` 產生頁面時從 `data/works.yml` 算的，不用手動改：
 
-- 歌曲作品＝沒有 `hidden: true` 的作品數。
+- 歌曲作品＝沒有 `hidden: true` 的作品加總，依嵌入的內容計算：
+  - YouTube、DISCO、Spotify 單曲等：每張卡片算 1 首。
+  - Spotify 專輯、歌單：算裡面的全部曲目。
+  - Spotify 上重複的歌只算一次：編號相同，或歌名和歌手都相同。版本不同（例如「清純版」和「鴨肉版」）歌名不一樣，會分開算。
+  - 曲目清單查過就記在 `data/spotify-tracks.json`；歌單每次產生頁面都會重新查。
+    查不到時沿用上次的清單，從來沒查到過就先算 1 首。
 - 合作藝人＝這些作品 `authors` 裡不重複的名字。自己（Hikari、Hikari Tsai、小光）和「群星」不算，清單在 `tools/build.mjs` 的 `STATS_EXCLUDE`。
 - 同一個人有兩種寫法時，在 `STATS_ALIAS` 把別名對到同一個名字（目前：艾因莉思 → 艾茵莉思Aynlice）。
 

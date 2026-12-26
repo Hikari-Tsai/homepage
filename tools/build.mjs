@@ -144,6 +144,57 @@ for (const key of missing) {
 	}
 }
 
+// ---------- 歌曲數：Spotify 嵌入專輯或歌單時算全部曲目，重複的歌只算一次；其他作品都算 1 首 ----------
+// 曲目清單存在 data/spotify-tracks.json，查過就不再查；只有歌單內容會變，每次都重新查，查不到才用上次的
+const tracksPath = p('data/spotify-tracks.json');
+const spotifyTracks = existsSync(tracksPath) ? JSON.parse(readFileSync(tracksPath, 'utf8')) : {};
+const embedKey = (w) => {
+	const m = !w.youtube && String(w.spotify ?? '').match(/open\.spotify\.com\/(?:embed\/)?((?:track|album|playlist)\/[A-Za-z0-9]+)/);
+	return m ? m[1] : null;
+};
+async function fetchTracks(key) {
+	const get = async (path) => {
+		const res = await fetch(`https://open.spotify.com/${path}`, {
+			headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en' }, signal: AbortSignal.timeout(15000),
+		});
+		if (!res.ok) throw new Error(`Spotify 回應 ${res.status}`);
+		return res.text();
+	};
+	const single = key.startsWith('track/');
+	const [embed, page] = await Promise.all([get(`embed/${key}`), single ? '' : get(key).catch(() => '')]);
+	const json = embed.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s);
+	const entity = json && JSON.parse(json[1])?.props?.pageProps?.state?.data?.entity;
+	const list = single ? (entity?.uri ? [entity] : []) : entity?.trackList ?? [];
+	if (!list.length) throw new Error('頁面上找不到曲目');
+	const tracks = Object.fromEntries(list.map(t => [t.uri.split(':').pop(),
+		`${t.title} / ${t.subtitle ?? (t.artists ?? []).map(a => a.name).join(', ')}`.replace(/\s+/g, ' ')]));
+	// 歌單很長時嵌入頁可能只列出前面的歌，總數以歌單頁面寫的為準，例："Playlist · Hikari Tsai · 61 items"
+	const total = Number((page.match(/property="og:description" content="[^"]*· ([\d,]+) (?:songs?|items?)"/)?.[1] ?? '0').replace(/,/g, ''));
+	return { unlisted: Math.max(0, total - list.length), tracks };
+}
+const embedKeys = [...new Set(works.filter(w => !w.hidden).map(embedKey).filter(Boolean))];
+await Promise.all(embedKeys.filter(k => k.startsWith('playlist/') || !spotifyTracks[k]).map(async (key) => {
+	try {
+		spotifyTracks[key] = await fetchTracks(key);
+	} catch (e) {
+		console.warn(`查不到 Spotify ${key} 的曲目（${e.message}），${spotifyTracks[key] ? '沿用上次的清單' : '先算 1 首'}`);
+	}
+}));
+// 同一首歌：Spotify 編號相同，或歌名和歌手都相同（單曲版和專輯版的編號會不一樣）
+function countSongs(list) {
+	let count = list.filter(w => !embedKey(w)).length;
+	const seen = new Set();
+	for (const key of new Set(list.map(embedKey).filter(Boolean))) {
+		const { unlisted, tracks } = spotifyTracks[key] ?? { unlisted: 0, tracks: { [key.split('/')[1]]: key } };
+		count += unlisted;
+		for (const [id, name] of Object.entries(tracks)) {
+			if (!seen.has(id) && !seen.has(name)) count++;
+			seen.add(id).add(name);
+		}
+	}
+	return count;
+}
+
 const taipei = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' });
 function dateOf(w) {
 	if (w.date != null) {
@@ -312,15 +363,15 @@ const visible = works.filter(w => !w.hidden)
 	.map((w, i) => ({ w, i, k: sortKey(w) }))
 	.sort((a, b) => (a.k === b.k ? a.i - b.i : a.k < b.k ? 1 : -1))
 	.map(x => x.w);
-// 統計：歌曲數 = 顯示中的作品數；合作藝人 = 這些作品 authors 裡不重複的名字
+// 統計：歌曲數 = 顯示中的作品，專輯和歌單算全部曲目，重複的只算一次；合作藝人 = 這些作品 authors 裡不重複的名字
 const authorName = (a) => (a && typeof a === 'object' ? a.name : String(a)).trim();
 const artistSet = new Set(visible.flatMap(w => (w.authors ?? []).map(authorName))
 	.map(n => STATS_ALIAS[n] ?? n).filter(n => n && !STATS_EXCLUDE.has(n)));
-const stats = { songs: visible.length, artists: artistSet.size };
+const stats = { songs: countSongs(visible), artists: artistSet.size };
 const body = visible.flatMap(card).map(l => indent + l).join(nl);
 
 if (checkOnly) {
-	console.log(`資料正確：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），合作藝人 ${stats.artists} 位`);
+	console.log(`資料正確：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），歌曲 ${stats.songs} 首，合作藝人 ${stats.artists} 位`);
 	process.exit(0);
 }
 
@@ -334,4 +385,5 @@ const html = template
 	.replace(/^(<!DOCTYPE html>\r?\n)/i, `$1${banner}${nl}`);
 writeFileSync(p('index.html'), html);
 writeFileSync(datesPath, JSON.stringify(Object.fromEntries(Object.entries(dates).sort()), null, 1) + '\n');
-console.log(`已產生 index.html：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），合作藝人 ${stats.artists} 位`);
+writeFileSync(tracksPath, JSON.stringify(Object.fromEntries(Object.entries(spotifyTracks).sort()), null, 1) + '\n');
+console.log(`已產生 index.html：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），歌曲 ${stats.songs} 首，合作藝人 ${stats.artists} 位`);
