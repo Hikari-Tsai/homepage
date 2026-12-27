@@ -7,3 +7,8 @@
 
 /* Canvas 預設引用 images/icons/iconalt.svg，但專案裡沒有這個檔案（會出現 404）；拿掉不影響目前外觀 */
 .fbox-border.fbox-effect .fbox-icon i::after { background-image: none; }
+
+/* 手機和平板捲到最底時，頁尾連結要在右下角「回到頂端」按鈕的上方，不要被蓋住 */
+@media (max-width: 991.98px) {
+	#copyrights { padding-bottom: 100px; }
+}

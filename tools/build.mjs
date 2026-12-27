@@ -443,6 +443,7 @@ const songsBy = (name) => songs.reduce((sum, s) => sum + (s.artists.has(name) ? 
 const linked = (text, url) => (url ? `<a href="${attr(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
 let songNo = 1;
 const stats = {
+	year: taipei.format(new Date()).slice(0, 4), // 頁尾的版權年份
 	songs: songs.reduce((sum, s) => sum + s.n, 0),
 	artists: artists.size,
 	artist_list: [...artists].map(([name, url]) => `<li>${linked(name, url)} <small>(${songsBy(name)})</small></li>`).join(''),

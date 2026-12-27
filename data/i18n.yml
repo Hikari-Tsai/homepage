@@ -7,11 +7,6 @@ nav.02:
   en: "Home"
   ja: "ホーム"
 
-nav.03:
-  zh: "About"
-  en: "About"
-  ja: "プロフィール"
-
 nav.04:
   zh: "Works"
   en: "Works"
@@ -1031,31 +1026,6 @@ coffee.02:
   zh: "請聯絡Hikari Tsai，並提供你的電子郵件地址，我會寄給你FabFilter的10%折價券。 這個折價券可以用在FabFilter的所有產品上，包含他們的混音、母帶處理、合成器等軟體。 這些軟體都是音樂製作中非常有用的工具，可以幫助你創造出更好的音樂。"
   en: "Please contact Hikari Tsai with your email address and I'll send you a 10% FabFilter coupon. It works on every FabFilter product, including their mixing, mastering and synth plugins — all very useful tools for music production that can help you make better music."
   ja: "メールアドレスを添えてHikari Tsaiまでご連絡ください。FabFilterの10%オフクーポンをお送りします。このクーポンはミキシング、マスタリング、シンセなどFabFilterの全製品に使えます。どれも音楽制作にとても役立つツールで、より良い音楽づくりの助けになります。"
-
-footer.02:
-  zh: "Top"
-  en: "Top"
-  ja: "トップ"
-
-footer.03:
-  zh: "Works"
-  en: "Works"
-  ja: "作品"
-
-footer.04:
-  zh: "Services"
-  en: "Services"
-  ja: "サービス"
-
-footer.05:
-  zh: "Blog"
-  en: "Blog"
-  ja: "ブログ"
-
-footer.06:
-  zh: "Contact"
-  en: "Contact"
-  ja: "お問い合わせ"
 
 page.08:
   zh: "DC帳號 <b>hikari_tsai</b> ，加入後跟我講一下是你是誰我才會知道你不是詐騙集團喔"
