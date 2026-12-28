@@ -351,6 +351,21 @@
 			line-height: 1.4;
 			margin-bottom: 2px;
 		}
+		/* Hugging Face 圖示：網站用的 Font Awesome 6.4 沒有，改用 Simple Icons（CC0）的單色版，顏色跟著文字走，和其他社群圖示一致 */
+		.icon-hugging-face::before {
+			content: "";
+			display: inline-block;
+			width: 1.25em;
+			height: 1.25em;
+			vertical-align: -.25em;
+			background: currentColor;
+			-webkit-mask: url("images/icons/hugging-face.svg") center / contain no-repeat;
+			mask: url("images/icons/hugging-face.svg") center / contain no-repeat;
+		}
+		.bg-huggingface,
+		.h-bg-huggingface:hover {
+			background-color: #e07b00 !important;
+		}
 		.work-meta {
 			margin: 0 0 6px;
 			font-size: 13px;
@@ -622,6 +637,10 @@
 							<a href="https://github.com/Hikari-Tsai" class="social-icon si-small rounded-circle text-white bg-github" title="Github">
 								<i class="fa-brands fa-github"></i>
 								<i class="fa-brands fa-github"></i>
+							</a>
+							<a href="https://huggingface.co/aaatmy" class="social-icon si-small rounded-circle text-white bg-huggingface" title="Hugging Face">
+								<i class="icon-hugging-face"></i>
+								<i class="icon-hugging-face"></i>
 							</a>
 							<a href="https://www.youtube.com/@hikari-tsai" class="social-icon si-small rounded-circle text-white bg-youtube" title="Youtube">
 								<i class="fa-brands fa-youtube"></i>
@@ -2110,6 +2129,10 @@
 									<a href="https://github.com/Hikari-Tsai" class="social-icon si-small bg-transparent h-bg-github" title="Github">
 										<i class="fa-brands fa-github"></i>
 										<i class="fa-brands fa-github"></i>
+									</a>
+									<a href="https://huggingface.co/aaatmy" class="social-icon si-small bg-transparent h-bg-huggingface" title="Hugging Face">
+										<i class="icon-hugging-face"></i>
+										<i class="icon-hugging-face"></i>
 									</a>
 									<a href="https://www.youtube.com/@hikari-tsai" class="social-icon si-small bg-transparent h-bg-youtube" title="Youtube">
 										<i class="fa-brands fa-youtube"></i>
