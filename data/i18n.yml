@@ -197,6 +197,11 @@ works.stat_songs:
   en: "Songs"
   ja: "楽曲"
 
+works.stat_voicebanks:
+  zh: "自製聲庫"
+  en: "Voicebanks"
+  ja: "歌声合成音源"
+
 works.02:
   zh: "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;作品分類 (ALL)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
   en: "&nbsp;&nbsp;&nbsp;&nbsp;Categories (ALL)&nbsp;&nbsp;&nbsp;&nbsp;"
@@ -1047,6 +1052,26 @@ ui.views:
   zh: "YouTube 播放次數"
   en: "YouTube views"
   ja: "YouTube 再生回数"
+
+ui.voicebank_zh:
+  zh: "中文聲庫"
+  en: "Chinese"
+  ja: "中国語"
+
+ui.voicebank_ja:
+  zh: "日文聲庫"
+  en: "Japanese"
+  ja: "日本語"
+
+ui.voicebank_en:
+  zh: "英文聲庫"
+  en: "English"
+  ja: "英語"
+
+ui.voicebank_developing:
+  zh: "開發中"
+  en: "In development"
+  ja: "開発中"
 
 ui.search_label:
   zh: "搜尋作品"

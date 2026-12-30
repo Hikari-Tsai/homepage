@@ -1,0 +1,20 @@
+[
+ {
+  "id": "colamoon/zh-normal",
+  "name": "可樂月月",
+  "language": "zh",
+  "developing": false
+ },
+ {
+  "id": "luoying/ja-normal",
+  "name": "月洛櫻",
+  "language": "ja",
+  "developing": false
+ },
+ {
+  "id": "topa/ja-normal",
+  "name": "犬音多帕(暫)",
+  "language": "ja",
+  "developing": true
+ }
+]

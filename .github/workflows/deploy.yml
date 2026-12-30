@@ -1,4 +1,4 @@
-# push 到 main 時，以及每天一次（更新 YouTube 播放次數）：依 data/works.yml 產生 index.html，再部署到 GitHub Pages
+# push 到 main 時，以及每天一次（更新 YouTube 播放次數和聲庫數量）：依 data/works.yml 產生 index.html，再部署到 GitHub Pages
 name: Build and deploy
 
 on:
@@ -41,6 +41,7 @@ jobs:
       - name: Build index.html
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }} # 查聲庫數量用，唯讀
         run: |
           node tools/build.mjs ${{ inputs.refresh && '--refresh' || '' }}
           rm -rf tools/node_modules

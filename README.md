@@ -22,6 +22,7 @@ https://themeforest.net/item/canvas-the-multipurpose-html5-template/9228123
 | `data/dates.json` | YouTube 上傳日、Spotify 發行日的快取（自動產生，不用手改） |
 | `data/views.json` | YouTube 播放次數的備份，查詢失敗時才會用到（自動產生，不用手改） |
 | `data/spotify-tracks.json` | Spotify 單曲、專輯和歌單曲目清單的快取（自動產生，不用手改） |
+| `data/voicebanks.json` | 聲庫清單的備份，查詢失敗時才會用到（自動產生，不用手改） |
 | `index.html` | **產生出來的結果，不要直接改** |
 
 ## 手動追加一首作品
@@ -245,8 +246,8 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
 
 ## 作品區上方的統計數字
 
-「合作藝人」和「歌曲作品」兩個數字是 `node tools/build.mjs` 產生頁面時從 `data/works.yml` 算的，不用手動改。
-點數字會跳出完整的藝人或歌曲列表，和數字用同一份資料產生：
+「合作藝人」和「歌曲作品」是 `node tools/build.mjs` 產生頁面時從 `data/works.yml` 算的，「自製聲庫」則是查 GitHub repo
+`svs-voicebank-release`，都不用手動改。點數字會跳出完整的列表，和數字用同一份資料產生：
 
 - 歌曲作品＝沒有 `hidden: true` 的作品加總，依嵌入的內容計算：
   - YouTube、DISCO、Spotify 單曲等：每張卡片算 1 首。
@@ -255,6 +256,8 @@ node tools/build.mjs         # 產生 index.html，並補抓新作品的日期
   - Spotify 上重複的歌只算一次：編號相同，或歌名和歌手都相同。版本不同（例如「清純版」和「鴨肉版」）歌名不一樣，會分開算。
   - 曲目清單查過就記在 `data/spotify-tracks.json`；歌單每次產生頁面都會重新查。
     查不到時沿用上次的清單，從來沒查到過就先算 1 首。
+- 自製聲庫＝`svs-voicebank-release` 的 `voicebanks/<藝人>/<聲庫>/` 裡有 `VOICEBANK.md` 的資料夾數，開發中的也算。
+  名稱、語言和狀態來自該藝人的 `artist.yaml`。每次推送和每天早上的自動部署都會重新查，查不到時沿用 `data/voicebanks.json` 的清單。
 - 合作藝人＝這些作品 `authors` 裡不重複的名字。自己（Hikari、Hikari Tsai、小光）和「群星」不算，清單在 `tools/build.mjs` 的 `STATS_EXCLUDE`。
 - 列表裡藝人的連結來自 `data/authors.yml`，沒有寫的就只顯示名字；順序是最近合作的排前面。
   括弧裡是歌曲數，算法和歌曲作品一樣；合唱的歌每位都各算一首，所以加起來會比總數多。

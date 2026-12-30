@@ -185,6 +185,39 @@ async function updateViews() {
 }
 if (!checkOnly) await updateViews();
 
+// ---------- 自製聲庫：讀 GitHub repo svs-voicebank-release 的 voicebanks/<藝人>/<聲庫>/ ----------
+// 有 VOICEBANK.md 的資料夾算一個聲庫，名稱等資料來自同一位藝人的 artist.yaml。
+// 每次產生頁面都重新查，查不到就沿用 data/voicebanks.json 上次的清單
+const VOICEBANK_REPO = 'Hikari-Tsai/svs-voicebank-release';
+const voicebanksPath = p('data/voicebanks.json');
+let voicebanks = existsSync(voicebanksPath) ? JSON.parse(readFileSync(voicebanksPath, 'utf8')) : [];
+async function fetchVoicebanks() {
+	const get = async (url, headers) => {
+		const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+		if (!res.ok) throw new Error(`GitHub 回應 ${res.status}`);
+		return res;
+	};
+	// GitHub Actions 會提供 GITHUB_TOKEN（查詢次數上限較高）；repo 是公開的，本機沒有也能查
+	const token = process.env.GITHUB_TOKEN;
+	const { tree, truncated } = await (await get(`https://api.github.com/repos/${VOICEBANK_REPO}/git/trees/main?recursive=1`,
+		{ 'User-Agent': 'homepage-build', ...(token && { Authorization: `Bearer ${token}` }) })).json();
+	const ids = tree.map(f => f.path.match(/^voicebanks\/([^/]+\/[^/]+)\/VOICEBANK\.md$/)?.[1]).filter(Boolean);
+	if (truncated || !ids.length) throw new Error('資料夾清單不完整');
+	const info = {};
+	await Promise.all([...new Set(ids.map(id => id.split('/')[0]))].map(async (artist) => {
+		info[artist] = yaml.load(await (await get(`https://raw.githubusercontent.com/${VOICEBANK_REPO}/main/voicebanks/${artist}/artist.yaml`)).text());
+	}));
+	return ids.map((id) => {
+		const [artist, bank] = id.split('/');
+		const b = info[artist]?.voicebanks?.[bank] ?? {};
+		return { id, name: b.name ?? id, language: b.language ?? null, developing: /開發中/.test(b.status_note ?? '') };
+	});
+}
+if (!checkOnly) {
+	try { voicebanks = await fetchVoicebanks(); }
+	catch (e) { console.warn(`查不到聲庫清單（${e.message}），沿用上次的 ${voicebanks.length} 個`); }
+}
+
 // ---------- 歌曲數：Spotify 嵌入專輯或歌單時算全部曲目，重複的歌只算一次；其他作品都算 1 首 ----------
 // 曲目清單存在 data/spotify-tracks.json，查過就不再查；只有歌單內容會變，每次都重新查，查不到才用上次的
 const tracksPath = p('data/spotify-tracks.json');
@@ -446,6 +479,13 @@ const stats = {
 	year: taipei.format(new Date()).slice(0, 4), // 頁尾的版權年份
 	songs: songs.reduce((sum, s) => sum + s.n, 0),
 	artists: artists.size,
+	voicebanks: voicebanks.length,
+	voicebank_list: voicebanks.map((v) => {
+		const t = (key) => `<span data-i18n="${key}">${i18n[key].zh}</span>`;
+		const lang = v.language && (i18n[`ui.voicebank_${v.language}`] ? t(`ui.voicebank_${v.language}`) : esc(v.language));
+		const detail = [lang, v.developing && t('ui.voicebank_developing')].filter(Boolean).join(' · ');
+		return `<li>${linked(v.name, `https://hikari-tsai.github.io/svs-voicebank-release/#${v.id.replace('/', '-')}`)}${detail ? `<div>${detail}</div>` : ''}</li>`;
+	}).join(''),
 	artist_list: [...artists].map(([name, url]) => `<li>${linked(name, url)} <small>(${songsBy(name)})</small></li>`).join(''),
 	song_list: songs.map((s) => {
 		const li = `<li value="${songNo}">${linked(s.title, s.url)}${s.by ? `<span>${esc(s.by)}</span>` : ''}</li>`;
@@ -471,5 +511,6 @@ const html = template
 writeFileSync(p('index.html'), html);
 writeFileSync(datesPath, JSON.stringify(Object.fromEntries(Object.entries(dates).sort()), null, 1) + '\n');
 writeFileSync(viewsPath, JSON.stringify(Object.fromEntries(Object.entries(views).sort()), null, 1) + '\n');
+writeFileSync(voicebanksPath, JSON.stringify(voicebanks, null, 1) + '\n');
 writeFileSync(tracksPath, JSON.stringify(Object.fromEntries(Object.entries(spotifyTracks).sort()), null, 1) + '\n');
-console.log(`已產生 index.html：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），歌曲 ${stats.songs} 首，合作藝人 ${stats.artists} 位`);
+console.log(`已產生 index.html：${visible.length} 張卡片（另有 ${works.length - visible.length} 張隱藏），歌曲 ${stats.songs} 首，合作藝人 ${stats.artists} 位，聲庫 ${stats.voicebanks} 個`);

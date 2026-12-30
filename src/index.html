@@ -188,8 +188,8 @@
 
 		/* 作品搜尋框 */
 		/* 比例：icon 約等於數字的字級，數字粗體，標籤大寫加字距、和數字拉開距離 */
-		.works-stats { display: flex; justify-content: center; gap: 2rem; margin: 2.5rem 0 3rem; }
-		.works-stat { display: block; text-align: center; min-width: 16rem; border-radius: .5rem; }
+		.works-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 56rem; margin: 2.5rem auto 3rem; }
+		.works-stat { display: block; text-align: center; border-radius: .5rem; }
 		.works-stat:hover .works-stat-label,
 		.works-stat:focus-visible .works-stat-label { color: var(--cnvs-themecolor); }
 		.stat-dialog { width: 100%; }
@@ -215,16 +215,15 @@
 		.stat-list-songs { padding: 0 .5rem 0 3rem; }
 		.stat-list-songs li { padding: .45rem 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
 		.stat-list-songs li::marker { color: #6c757d; font-variant-numeric: tabular-nums; }
-		.stat-list-songs span { display: block; font-size: .875rem; color: #6c757d; }
+		.stat-list-songs li > span, .stat-list-songs li > div { display: block; font-size: .875rem; color: #6c757d; }
 		.works-stat-icon { display: block; font-size: 3.25rem; line-height: 1; margin-bottom: 1.5rem; color: var(--cnvs-themecolor); }
 		.works-stat-num { font-variant-numeric: tabular-nums; font-size: 3rem; font-weight: 700; line-height: 1; color: var(--cnvs-themecolor); }
 		.works-stat-label { margin-top: 1.75rem; font-size: 1.2rem; color: #444; text-transform: uppercase; letter-spacing: .12em; }
 		@media (max-width: 575.98px) {
-			.works-stats { gap: .5rem; margin: 1.5rem 0 2rem; }
-			.works-stat { min-width: 9.5rem; }
+			.works-stats { gap: .5rem; margin: 1.5rem auto 2rem; }
 			.works-stat-icon { font-size: 2.5rem; margin-bottom: 1rem; }
 			.works-stat-num { font-size: 2.5rem; }
-			.works-stat-label { margin-top: 1.1rem; font-size: 1rem; }
+			.works-stat-label { margin-top: 1.1rem; font-size: .875rem; letter-spacing: .05em; }
 		}
 		#works-search-wrap {
 			position: relative;
@@ -1105,7 +1104,7 @@
 					<div class="content-wrap">
 						<div class="container">
 							<h2 data-i18n="works.01" class="text-center text-uppercase fw-light ls-3 font-body">Recently Music Works</h2>
-							<!-- 統計數字由 tools/build.mjs 依 data/works.yml 計算（@@stats.xxx@@），點選後的彈窗在頁面最下面（#dialog-artists、#dialog-songs） -->
+							<!-- 統計數字由 tools/build.mjs 依 data/works.yml 和 GitHub 上的聲庫 repo 計算（@@stats.xxx@@），點選後的彈窗在頁面最下面（#dialog-artists、#dialog-songs、#dialog-voicebanks） -->
 							<div class="works-stats">
 								<a data-fancybox data-src="#dialog-artists" href="#" class="works-stat">
 									<i class="works-stat-icon bi-people" aria-hidden="true"></i>
@@ -1116,6 +1115,11 @@
 									<i class="works-stat-icon bi-music-note-beamed" aria-hidden="true"></i>
 									<div class="works-stat-num" data-count-to="@@stats.songs@@">@@stats.songs@@</div>
 									<div class="works-stat-label" data-i18n="works.stat_songs">歌曲作品</div>
+								</a>
+								<a data-fancybox data-src="#dialog-voicebanks" href="#" class="works-stat">
+									<i class="works-stat-icon bi-soundwave" aria-hidden="true"></i>
+									<div class="works-stat-num" data-count-to="@@stats.voicebanks@@">@@stats.voicebanks@@</div>
+									<div class="works-stat-label" data-i18n="works.stat_voicebanks">自製聲庫</div>
 								</a>
 							</div>
 							<!--<div class="grid-filter-wrap justify-content-center">
@@ -2173,7 +2177,7 @@
 
 			</div>
 
-			<!-- 統計數字的彈窗：名單由 tools/build.mjs 依 data/works.yml 產生 -->
+			<!-- 統計數字的彈窗：名單由 tools/build.mjs 產生 -->
 			<div id="dialog-artists" class="stat-dialog" style="display:none;max-width:640px;">
 				<h3><span data-i18n="works.stat_artists">合作藝人</span> <small>@@stats.artists@@</small></h3>
 				<ul class="stat-list stat-list-artists">@@stats.artist_list@@</ul>
@@ -2181,6 +2185,10 @@
 			<div id="dialog-songs" class="stat-dialog" style="display:none;max-width:640px;">
 				<h3><span data-i18n="works.stat_songs">歌曲作品</span> <small>@@stats.songs@@</small></h3>
 				<ol class="stat-list stat-list-songs">@@stats.song_list@@</ol>
+			</div>
+			<div id="dialog-voicebanks" class="stat-dialog" style="display:none;max-width:640px;">
+				<h3><span data-i18n="works.stat_voicebanks">自製聲庫</span> <small>@@stats.voicebanks@@</small></h3>
+				<ol class="stat-list stat-list-songs">@@stats.voicebank_list@@</ol>
 			</div>
 
 	<!-- Go To Top
