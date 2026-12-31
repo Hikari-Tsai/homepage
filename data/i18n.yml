@@ -352,6 +352,11 @@ gh.intro:
   en: "Besides mixing, I write code and build music tools. Here are my music-related projects on GitHub."
   ja: "ミックスのほかに、音楽ツールの開発もしています。GitHubで公開している音楽関連のプロジェクトです。"
 
+gh.site:
+  zh: "開啟網頁"
+  en: "Website"
+  ja: "サイトを開く"
+
 gh.view:
   zh: "View on GitHub"
   en: "View on GitHub"
